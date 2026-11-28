@@ -137,14 +137,16 @@ START_TIME=$(date +%s)
 log_info "Starting Docker build (this may take 45-90+ minutes)..."
 echo ""
 
+# Stream the export as one tar archive. The local directory exporter can stall
+# partway through copying the MariaDB installation tree.
 docker buildx build \
     --platform "${DOCKER_PLATFORM}" \
     --build-arg VERSION="${VERSION}" \
-    --output "type=local,dest=${OUTPUT_PATH}" \
+    --output type=tar,dest=- \
     --progress=plain \
     ${NO_CACHE} \
     -f "${SCRIPT_DIR}/Dockerfile" \
-    "${PROJECT_ROOT}"
+    "${PROJECT_ROOT}" | tar -xf - -C "${OUTPUT_PATH}"
 
 # Build end time
 END_TIME=$(date +%s)
