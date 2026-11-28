@@ -511,6 +511,38 @@
           }
         }
       },
+      "12.3.4": {
+        "version": "12.3.4",
+        "releaseTag": "mariadb-12.3.4",
+        "releasedAt": "2026-11-28T22:34:28Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/mariadb-12.3.4/mariadb-12.3.4-darwin-arm64.tar.gz",
+            "sha256": "a83f7db07fb4d7222bf05bd354bdd0b7656a0d2a22354219cdf6af4d71f17539",
+            "size": 86042570
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/mariadb-12.3.4/mariadb-12.3.4-darwin-x64.tar.gz",
+            "sha256": "0cba4f0d96089a0b18b5a7d752999176d66ba314a13947243741d1cd5e085ea5",
+            "size": 88668925
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/mariadb-12.3.4/mariadb-12.3.4-linux-arm64.tar.gz",
+            "sha256": "a7d0b2356f8f15b619d1466f4e057de337b064d56e9c67ea42da892256b248b8",
+            "size": 95310590
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/mariadb-12.3.4/mariadb-12.3.4-linux-x64.tar.gz",
+            "sha256": "5a44b239ef1ed7ff0dd847a22913400ff5d9ab253c2b12e8d8287bee986271d9",
+            "size": 454858871
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/mariadb-12.3.4/mariadb-12.3.4-win32-x64.zip",
+            "sha256": "d86f10ad2cd4f3617bac8af2bf08fd9355fed4621f6f3ffd1ae399a6d3a5bbc9",
+            "size": 106382946
+          }
+        }
+      },
       "12.3.3": {
         "version": "12.3.3",
         "releaseTag": "mariadb-12.3.3",
