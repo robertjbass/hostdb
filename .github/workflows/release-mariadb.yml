@@ -192,7 +192,7 @@ jobs:
       - name: Build for Linux/Windows (download or Docker)
         if: matrix.build_type == 'docker' || matrix.build_type == 'download'
         id: build-linux
-        timeout-minutes: 180
+        timeout-minutes: 35
         run: |
           VERSION="${{ github.event.inputs.version }}"
           PLATFORM="${{ matrix.platform }}"
