@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: robertjbass/spindb
-          ref: f99e8586b92e507d727ff8276f88b8078919e924
+          ref: 261bceec8e149e55148592f1f40fc446fa34db5e
           persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
@@ -29,13 +29,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46177620338
+          run-id: 46193513864
           name: mariadb-11.8.10-${{ matrix.platform }}
           path: artifacts/11.8.10
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46177622785
+          run-id: 46193515595
           name: mariadb-12.3.4-${{ matrix.platform }}
           path: artifacts/12.3.4
       - name: Verify packages and run lifecycle checks
