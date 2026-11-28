@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: robertjbass/spindb
-          ref: 261bceec8e149e55148592f1f40fc446fa34db5e
+          ref: 4f8c3c93a490f2cff19f1a63756fbb84580dab4d
           persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
