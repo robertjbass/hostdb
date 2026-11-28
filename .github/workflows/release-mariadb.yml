@@ -133,13 +133,13 @@ jobs:
         run: |
           test "$PLATFORMS" = all
           case "mariadb-$VERSION" in
-            mariadb-11.8.10) run=46177620338 ;;
-            mariadb-12.3.4) run=46177622785 ;;
+            mariadb-11.8.10) run=46193513864 ;;
+            mariadb-12.3.4) run=46193515595 ;;
             redis-7.2.17) run=46177625128 ;;
             *) exit 1 ;;
           esac
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" |
-            jq -e '.head_sha == "6d1c15f56efcf37a84a35b0042ecf9dc206c937b" and .path == ".github/workflows/release-mariadb.yml" and .conclusion == "success"'
+            jq -e '.head_sha == "4ab18588555d7bb4aec3518e7c8e711b86165cce" and .path == ".github/workflows/release-mariadb.yml" and .conclusion == "success"'
           echo "run=$run" >> "$GITHUB_OUTPUT"
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -266,7 +266,7 @@ jobs:
             --tag "mariadb-$VERSION" \
             --title "MariaDB $VERSION" \
             --notes-file ./release-notes/body.md \
-            --target a41acba3d6c7c271d09c4ecc1f7e2996cb975f5a \
+            --target 93062895c49ee12d7e2cc5c3e6998eddc01fc555 \
             --assets-dir ./release-assets
 
   # Update the releases manifest
