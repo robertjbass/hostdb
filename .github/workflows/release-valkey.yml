@@ -117,11 +117,15 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/46226125312" |
             jq -e '.head_sha=="f857804e5882b599da70a4fcb1d3688b8918bd87" and .path==".github/workflows/release-valkey.yml" and .status=="completed"'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/46226125312/jobs?per_page=100" |
-            jq -e '[.jobs[]|select(.name|startswith("build ("))|select(.name|contains("win32")|not)|select(.conclusion=="success" and any(.steps[];.name=="Verify extracted archive and RDB recovery" and .conclusion=="success"))]|length==4'
+            jq -e '[.jobs[]|select(.conclusion=="success" and any(.steps[];.name=="Verify extracted archive and RDB recovery" and .conclusion=="success"))|.name]|sort==["build (darwin-arm64, macos-15, native)","build (darwin-x64, macos-15-intel, native)","build (linux-x64, ubuntu-latest, docker)"]'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/46226426568" |
             jq -e '.head_sha=="939b52f88fc437a672d002c491fbc49a0514a333" and .path==".github/workflows/release-valkey.yml" and .conclusion=="success"'
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/46226426568/jobs?per_page=100" |
             jq -e 'any(.jobs[];.name=="build (win32-x64, windows-latest, native-windows)" and .conclusion=="success" and any(.steps[];.name=="Verify Windows archive and RDB recovery" and .conclusion=="success"))'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46227479417" |
+            jq -e '.head_sha=="6c1dcdfec97df1acbd01dc7b0cd856ef2ebab0fc" and .path==".github/workflows/release-valkey.yml" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46227479417/jobs?per_page=100" |
+            jq -e 'any(.jobs[];.name=="build (linux-arm64, ubuntu-24.04-arm, docker)" and .conclusion=="success" and any(.steps[];.name=="Verify extracted archive and RDB recovery" and .conclusion=="success"))'
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
@@ -137,6 +141,14 @@ jobs:
           run-id: 46226426568
           name: valkey-9.0.8-win32-x64
           path: ./artifacts/valkey-9.0.8-win32-x64
+
+      - name: Download qualified native ARM64 archive
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46227479417
+          name: valkey-9.0.8-linux-arm64
+          path: ./artifacts/valkey-9.0.8-linux-arm64
 
       - name: Prepare release assets
         run: |
