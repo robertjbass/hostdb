@@ -31,7 +31,7 @@ on:
 
 # Prevent concurrent runs that could conflict when updating releases.json
 concurrency:
-  group: release-valkey-${{ github.event.inputs.version }}
+  group: qualify-valkey-${{ inputs.version }}-${{ inputs.platforms }}
   cancel-in-progress: false
 
 jobs:
@@ -378,6 +378,7 @@ jobs:
         run: ./builds/common/check-macos-dylibs.sh dist/*.tar.gz
 
       - name: Verify extracted archive and RDB recovery
+        if: runner.os != 'Windows'
         shell: bash
         env:
           TARGET: ${{ matrix.platform }}
@@ -389,9 +390,13 @@ jobs:
               if test "$TARGET" = linux-arm64; then arch=arm64; fi
               docker run --rm --platform "linux/$arch" -v "$PWD:/src:ro" -w /src python:3.12-bookworm python builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz"
               ;;
-            win32-x64) python builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.zip" ;;
             *) python3 builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz" ;;
           esac
+
+      - name: Verify Windows archive and RDB recovery
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: python builds/valkey/qualify-package.py dist/valkey-9.0.8-win32-x64.zip
 
       - name: Generate checksum (Unix)
         if: matrix.build_type != 'native-windows'
