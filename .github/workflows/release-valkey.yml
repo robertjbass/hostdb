@@ -111,7 +111,7 @@ jobs:
             # All 5 platforms with their appropriate runners
             MATRIX='[
               {"platform": "linux-x64", "runner": "ubuntu-latest", "build_type": "docker"},
-              {"platform": "linux-arm64", "runner": "ubuntu-latest", "build_type": "docker"},
+              {"platform": "linux-arm64", "runner": "ubuntu-24.04-arm", "build_type": "docker"},
               {"platform": "darwin-x64", "runner": "macos-15-intel", "build_type": "native"},
               {"platform": "darwin-arm64", "runner": "macos-15", "build_type": "native"},
               {"platform": "win32-x64", "runner": "windows-latest", "build_type": "native-windows"}
@@ -119,8 +119,11 @@ jobs:
           else
             # Single platform - determine runner and build type
             case "$PLATFORMS" in
-              linux-x64|linux-arm64)
+              linux-x64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-latest\", \"build_type\": \"docker\"}]"
+                ;;
+              linux-arm64)
+                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-24.04-arm\", \"build_type\": \"docker\"}]"
                 ;;
               darwin-x64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"macos-15-intel\", \"build_type\": \"native\"}]"
@@ -167,7 +170,7 @@ jobs:
 
       # Set up QEMU for cross-platform Docker builds (required for linux-arm64 on x64 runners)
       - name: Set up QEMU
-        if: matrix.build_type == 'docker'
+        if: matrix.build_type == 'docker' && matrix.platform != 'linux-arm64'
         uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
@@ -387,7 +390,7 @@ jobs:
           case "$TARGET" in
             linux-*)
               arch=amd64
-              if test "$TARGET" = linux-arm64; then arch=arm64; fi
+              if test "$TARGET" = linux-arm64; then test "$(uname -m)" = aarch64; arch=arm64; fi
               docker run --rm --platform "linux/$arch" -v "$PWD:/src:ro" -w /src python:3.12-bookworm python builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz"
               ;;
             *) python3 builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz" ;;

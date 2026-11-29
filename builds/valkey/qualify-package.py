@@ -44,7 +44,18 @@ with tempfile.TemporaryDirectory() as temp:
                 assert command("GET", "qualify") == "908"
             else:
                 assert command("SET", "qualify", "908") == "OK"
-                assert command("SAVE") == "OK" and (data / "dump.rdb").is_file()
+                if sys.platform.startswith("linux") and "linux-arm64" in archive.name:
+                    assert command("BGSAVE") == "Background saving started"
+                    for attempt in range(100):
+                        info = command("INFO", "persistence").splitlines()
+                        if "rdb_bgsave_in_progress:0" in info and (data / "dump.rdb").is_file():
+                            assert "rdb_last_bgsave_status:ok" in info
+                            break
+                        time.sleep(0.1)
+                    else:
+                        raise RuntimeError("background save did not finish")
+                else:
+                    assert command("SAVE") == "OK" and (data / "dump.rdb").is_file()
                 assert command("DEL", "qualify") == "1"
             command("SHUTDOWN", "NOSAVE")
             assert child.wait(timeout=15) == 0
