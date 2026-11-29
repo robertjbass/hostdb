@@ -96,340 +96,31 @@ jobs:
 
           echo "✓ Version $VERSION found in sources.json"
 
-  # Determine which platforms to build based on input
-  prepare:
-    needs: validate
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
-    steps:
-      - name: Set build matrix
-        id: set-matrix
-        run: |
-          PLATFORMS="${{ github.event.inputs.platforms }}"
-          if [ "$PLATFORMS" = "all" ]; then
-            # All 5 platforms with their appropriate runners
-            MATRIX='[
-              {"platform": "linux-x64", "runner": "ubuntu-latest", "build_type": "docker"},
-              {"platform": "linux-arm64", "runner": "ubuntu-latest", "build_type": "docker"},
-              {"platform": "darwin-x64", "runner": "macos-15-intel", "build_type": "native"},
-              {"platform": "darwin-arm64", "runner": "macos-15", "build_type": "native"},
-              {"platform": "win32-x64", "runner": "windows-latest", "build_type": "native-windows"}
-            ]'
-          else
-            # Single platform - determine runner and build type
-            case "$PLATFORMS" in
-              linux-x64|linux-arm64)
-                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-latest\", \"build_type\": \"docker\"}]"
-                ;;
-              darwin-x64)
-                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"macos-15-intel\", \"build_type\": \"native\"}]"
-                ;;
-              darwin-arm64)
-                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"macos-15\", \"build_type\": \"native\"}]"
-                ;;
-              win32-x64)
-                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"windows-latest\", \"build_type\": \"native-windows\"}]"
-                ;;
-            esac
-          fi
-          # Compact the JSON for output
-          MATRIX=$(echo "$MATRIX" | jq -c .)
-          echo "matrix=$MATRIX" >> $GITHUB_OUTPUT
-          echo "Building platforms: $MATRIX"
-
-  # Build each platform in parallel
-  build:
-    needs: prepare
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJson(needs.prepare.outputs.matrix) }}
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup pnpm
-        if: matrix.build_type != 'native-windows'
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        if: matrix.build_type != 'native-windows'
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        if: matrix.build_type != 'native-windows'
-        run: pnpm install --frozen-lockfile
-
-      # Set up QEMU for cross-platform Docker builds (required for linux-arm64 on x64 runners)
-      - name: Set up QEMU
-        if: matrix.build_type == 'docker'
-        uses: docker/setup-qemu-action@v4
-
-      - name: Set up Docker Buildx
-        if: matrix.build_type == 'docker'
-        uses: docker/setup-buildx-action@v4
-
-      # For Linux: use Docker-based builds
-      - name: Build for Linux (Docker)
-        if: matrix.build_type == 'docker'
-        id: build-linux
-        timeout-minutes: 60
-        run: |
-          VERSION="${{ github.event.inputs.version }}"
-          PLATFORM="${{ matrix.platform }}"
-
-          echo "Building Valkey $VERSION for $PLATFORM"
-
-          pnpm download:valkey -- \
-            --version "$VERSION" \
-            --platform "$PLATFORM" \
-            --build-fallback \
-            --output ./dist
-
-          # Check if artifact was created
-          shopt -s nullglob
-          FILES=(./dist/valkey-*.tar.gz ./dist/valkey-*.zip)
-          if [ ${#FILES[@]} -eq 0 ]; then
-            echo "::error::No artifact created for $PLATFORM"
-            exit 1
-          fi
-          ls -la ./dist/
-
-      # For macOS: native build
-      - name: Build for macOS (native)
-        if: matrix.build_type == 'native'
-        id: build-macos
-        timeout-minutes: 60
-        run: |
-          VERSION="${{ github.event.inputs.version }}"
-          PLATFORM="${{ matrix.platform }}"
-
-          echo "Building Valkey $VERSION for $PLATFORM (native macOS build)"
-
-          # Pin the minimum macOS (see builds/common/macos-deployment-target.env)
-          # and build the bundled OpenSSL with it: Homebrew bottles carry the
-          # runner's own macOS as their minimum.
-          source "$GITHUB_WORKSPACE/builds/common/macos-deployment-target.env"
-          echo "MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
-          DEPS_PREFIX="$RUNNER_TEMP/hostdb-macos-deps"
-          "$GITHUB_WORKSPACE/builds/common/build-macos-deps.sh" --prefix "$DEPS_PREFIX" openssl
-          export HOSTDB_MACOS_DEPS_PREFIX="$DEPS_PREFIX"
-          OPENSSL_PREFIX="$DEPS_PREFIX"
-
-          echo "Using OpenSSL at: $OPENSSL_PREFIX"
-
-          # Clean up any previous build artifacts
-          rm -rf valkey-source.tar.gz valkey-${VERSION} install dist
-
-          # Download source from GitHub
-          curl -fsSL "https://github.com/valkey-io/valkey/archive/refs/tags/${VERSION}.tar.gz" \
-            -o valkey-source.tar.gz
-          tar -xzf valkey-source.tar.gz
-
-          # Build
-          cd "valkey-${VERSION}"
-
-          # Build with TLS support
-          # Let make handle deps automatically - Valkey 8.x uses hiredis, 9.x uses libvalkey
-          # The main Makefile handles building all deps correctly for both versions
-          echo "Building Valkey with TLS..."
-          make -j$(sysctl -n hw.ncpu) \
-            BUILD_TLS=yes \
-            OPENSSL_PREFIX="$OPENSSL_PREFIX"
-
-          # Install (must pass same flags to prevent rebuild without TLS)
-          make PREFIX="$GITHUB_WORKSPACE/install/valkey" \
-            BUILD_TLS=yes \
-            OPENSSL_PREFIX="$OPENSSL_PREFIX" \
-            install
-
-          # Copy config files
-          cp valkey.conf "$GITHUB_WORKSPACE/install/valkey/"
-          cp sentinel.conf "$GITHUB_WORKSPACE/install/valkey/"
-
-          # Add metadata
-          cd "$GITHUB_WORKSPACE/install"
-          printf '%s\n' \
-            '{' \
-            '  "name": "valkey",' \
-            "  \"version\": \"${VERSION}\"," \
-            "  \"platform\": \"${PLATFORM}\"," \
-            '  "source": "source-build",' \
-            '  "sourceUrl": "https://github.com/valkey-io/valkey/releases",' \
-            '  "rehosted_by": "hostdb",' \
-            "  \"rehosted_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"" \
-            '}' > valkey/.hostdb-metadata.json
-
-          # Fix macOS dylib paths for relocatable binaries
-          chmod +x "$GITHUB_WORKSPACE/builds/common/fix-macos-dylibs.sh"
-          "$GITHUB_WORKSPACE/builds/common/fix-macos-dylibs.sh" "$GITHUB_WORKSPACE/install/valkey"
-
-          # Create tarball
-          mkdir -p "$GITHUB_WORKSPACE/dist"
-          tar -czvf "$GITHUB_WORKSPACE/dist/valkey-${VERSION}-${PLATFORM}.tar.gz" valkey
-
-          echo "Build complete:"
-          ls -la "$GITHUB_WORKSPACE/dist/"
-
-      # Setup Cygwin for Windows builds (provides POSIX compatibility layer)
-      - name: Setup Cygwin
-        if: matrix.build_type == 'native-windows'
-        uses: cygwin/cygwin-install-action@master
-        with:
-          packages: >-
-            make gcc-core gcc-g++ libssl-devel pkg-config zip curl
-
-      # For Windows: build using Cygwin (POSIX compatibility layer)
-      - name: Build for Windows (Cygwin)
-        if: matrix.build_type == 'native-windows'
-        id: build-windows
-        timeout-minutes: 90
-        shell: C:\cygwin\bin\bash.exe --login -eo pipefail -o igncr '{0}'
-        env:
-          CYGWIN: winsymlinks:native
-        run: |
-          VERSION="${{ github.event.inputs.version }}"
-          PLATFORM="win32-x64"
-
-          echo "Building Valkey $VERSION for $PLATFORM (Cygwin build)"
-
-          # Apply redis-windows patches to enable GNU extensions
-          # This exposes Dl_info and dladdr in dlfcn.h
-          sed -i 's/\_\_GNU\_VISIBLE/1/' /usr/include/dlfcn.h
-
-          cd "$(cygpath "$GITHUB_WORKSPACE")"
-
-          # Download source from GitHub
-          curl -fsSL "https://github.com/valkey-io/valkey/archive/refs/tags/${VERSION}.tar.gz" \
-            -o valkey-source.tar.gz
-          tar -xzf valkey-source.tar.gz
-
-          cd "valkey-${VERSION}"
-
-          # Remove module_tests from build targets (not supported on Windows)
-          sed -i 's/all: \(.*\) module_tests$/all: \1/' src/Makefile
-
-          # Patch Makefile to handle Cygwin: remove -rdynamic flag
-          # Cygwin's linker doesn't handle -rdynamic well (causes symbol export errors)
-          # Simply remove the -rdynamic flag from FINAL_LDFLAGS
-          sed -i 's/-rdynamic//' src/Makefile
-
-          # Build with TLS support and Windows-compatible flags
-          # -Wno-char-subscripts suppresses warnings, -O0 helps compatibility
-          # -D_GNU_SOURCE exposes the GNU extensions Cygwin's newlib headers gate
-          # behind __GNU_VISIBLE. Valkey 9.0.5 calls asprintf() in valkey-benchmark.c,
-          # which is otherwise an implicit declaration and a hard error on Cygwin.
-          make -j$(nproc) BUILD_TLS=yes CFLAGS="-Wno-char-subscripts -O0 -D_GNU_SOURCE"
-
-          # Install
-          make PREFIX="$(pwd)/../install/valkey" install
-
-          # Copy config files
-          cp valkey.conf ../install/valkey/
-          cp sentinel.conf ../install/valkey/
-
-          # Add metadata
-          cd ../install
-          printf '%s\n' \
-            '{' \
-            '  "name": "valkey",' \
-            "  \"version\": \"${VERSION}\"," \
-            "  \"platform\": \"${PLATFORM}\"," \
-            '  "source": "source-build",' \
-            '  "sourceUrl": "https://github.com/valkey-io/valkey/releases",' \
-            '  "rehosted_by": "hostdb",' \
-            "  \"rehosted_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"" \
-            '}' > valkey/.hostdb-metadata.json
-
-          # Copy required Cygwin DLLs to the bin directory
-          # These are needed for the executables to run on Windows without Cygwin installed
-          echo "Copying Cygwin DLLs..."
-          cp /usr/bin/cygwin1.dll valkey/bin/
-          cp /usr/bin/cygssl-3.dll valkey/bin/
-          cp /usr/bin/cygcrypto-3.dll valkey/bin/
-          cp /usr/bin/cygz.dll valkey/bin/
-          cp /usr/bin/cyggcc_s-seh-1.dll valkey/bin/
-
-          echo "Contents of valkey/bin:"
-          ls -la valkey/bin/
-
-          # Create zip (Windows convention) - archive from install/ to include valkey/ prefix
-          mkdir -p ../dist
-          zip -r "../dist/valkey-${VERSION}-${PLATFORM}.zip" valkey
-
-          echo "Build complete:"
-          ls -la ../dist/
-
-      # Fail if any shipped Mach-O file needs a newer macOS than the pinned
-      # target (builds/common/macos-deployment-target.env).
-      - name: Check minimum macOS
-        if: runner.os == 'macOS'
-        run: ./builds/common/check-macos-minos.sh dist/*.tar.gz
-
-      # Fail if any shipped Mach-O file (binaries, dylibs, plugins/NIFs)
-      # loads a library by an absolute path outside /usr/lib and /System.
-      - name: Check relocatable macOS binaries
-        if: runner.os == 'macOS'
-        run: ./builds/common/check-macos-dylibs.sh dist/*.tar.gz
-
-      - name: Generate checksum (Unix)
-        if: matrix.build_type != 'native-windows'
-        shell: bash
-        run: |
-          cd dist
-          shopt -s nullglob
-          for f in *.tar.gz *.zip; do
-            if [ -f "$f" ]; then
-              if command -v sha256sum &> /dev/null; then
-                sha256sum "$f" >> checksums.txt
-              else
-                # macOS uses shasum
-                shasum -a 256 "$f" >> checksums.txt
-              fi
-            fi
-          done
-          cat checksums.txt
-
-      - name: Generate checksum (Windows)
-        if: matrix.build_type == 'native-windows'
-        shell: C:\cygwin\bin\bash.exe --login -eo pipefail -o igncr '{0}'
-        run: |
-          cd "$(cygpath "$GITHUB_WORKSPACE")/dist"
-          for f in *.tar.gz *.zip; do
-            if [ -f "$f" ]; then
-              sha256sum "$f" >> checksums.txt
-            fi
-          done
-          cat checksums.txt
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: valkey-${{ github.event.inputs.version }}-${{ matrix.platform }}
-          path: |
-            dist/*.tar.gz
-            dist/*.zip
-            dist/checksums.txt
-          retention-days: 1
-
-  # Collect all artifacts and create release
   release:
-    needs: build
+    needs: validate
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Require the qualified 9.0.8 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          PLATFORMS: ${{ inputs.platforms }}
+        run: |
+          test "$VERSION" = 9.0.8
+          test "$PLATFORMS" = all
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46226125312" |
+            jq -e '.head_sha == "f857804e5882b599da70a4fcb1d3688b8918bd87" and .path == ".github/workflows/release-valkey.yml" and .conclusion == "success"'
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: 46226125312
           path: ./artifacts
           pattern: valkey-${{ github.event.inputs.version }}-*
 
@@ -456,7 +147,7 @@ jobs:
 
           echo ""
           echo "Checksums:"
-          cat ./release-assets/checksums.txt
+          (cd release-assets && sha256sum --check checksums.txt)
 
       - name: Validate required binaries
         run: |
@@ -554,6 +245,7 @@ jobs:
             --tag "valkey-$VERSION" \
             --title "Valkey $VERSION" \
             --notes-file ./release-notes/body.md \
+            --target c2ba81a1649ef437b9c38d8adff37c49d556e911 \
             --assets-dir ./release-assets
 
   # Update the releases manifest
@@ -619,13 +311,3 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
         run: pnpm tsx scripts/build-releases-json.ts --upload-r2
-
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add releases.json databases.json
-          git diff --staged --quiet && echo "No changes" && exit 0
-          git commit -m "chore: update releases.json"
-          git pull --rebase origin main
-          git push
