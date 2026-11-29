@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.1] - 2026-11-28
+
+### Added
+
+- Valkey 9.0.8 is available by exact version. The shared 9 and 9.0 aliases keep selecting 9.0.5 so existing databases retain their binary.
+
 ## [0.51.0] - 2026-11-28
 
 ### Added
