@@ -377,6 +377,22 @@ jobs:
         if: runner.os == 'macOS'
         run: ./builds/common/check-macos-dylibs.sh dist/*.tar.gz
 
+      - name: Verify extracted archive and RDB recovery
+        shell: bash
+        env:
+          TARGET: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            linux-*)
+              arch=amd64
+              if test "$TARGET" = linux-arm64; then arch=arm64; fi
+              docker run --rm --platform "linux/$arch" -v "$PWD:/src:ro" -w /src python:3.12-bookworm python builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz"
+              ;;
+            win32-x64) python builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.zip" ;;
+            *) python3 builds/valkey/qualify-package.py "dist/valkey-9.0.8-$TARGET.tar.gz" ;;
+          esac
+
       - name: Generate checksum (Unix)
         if: matrix.build_type != 'native-windows'
         shell: bash
@@ -416,216 +432,3 @@ jobs:
             dist/*.zip
             dist/checksums.txt
           retention-days: 1
-
-  # Collect all artifacts and create release
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: ./artifacts
-          pattern: valkey-${{ github.event.inputs.version }}-*
-
-      - name: Prepare release assets
-        run: |
-          mkdir -p ./release-assets
-
-          # Move all artifacts to release-assets, flattening the directory structure
-          find ./artifacts -type f \( -name "*.tar.gz" -o -name "*.zip" \) -exec mv {} ./release-assets/ \;
-
-          # Combine all checksums
-          find ./artifacts -name "checksums.txt" -exec cat {} \; > ./release-assets/checksums.txt
-
-          echo "Release assets:"
-          ls -la ./release-assets/
-
-          # Verify we have at least one artifact
-          shopt -s nullglob
-          FILES=(./release-assets/*.tar.gz ./release-assets/*.zip)
-          if [ ${#FILES[@]} -eq 0 ]; then
-            echo "ERROR: No artifacts were created for any platform"
-            exit 1
-          fi
-
-          echo ""
-          echo "Checksums:"
-          cat ./release-assets/checksums.txt
-
-      - name: Validate required binaries
-        run: |
-          chmod +x builds/common/validate-binaries.sh
-          ./builds/common/validate-binaries.sh valkey ./release-assets
-
-      - name: Check GLIBC floor (Linux artifacts)
-        run: |
-          chmod +x builds/common/check-glibc-floor.sh
-          ./builds/common/check-glibc-floor.sh valkey ./release-assets
-
-      - name: Check platform coverage
-        run: |
-          chmod +x builds/common/check-platform-coverage.sh
-          ./builds/common/check-platform-coverage.sh valkey "${{ github.event.inputs.version }}" "${{ github.event.inputs.platforms }}" ./release-assets
-
-      # A partial-platform dispatch (platforms != all) only rebuilds the
-      # checksums for what it built, and action-gh-release REPLACES the
-      # release's checksums.txt rather than merging. releases.json is derived
-      # from checksums.txt, so an unmerged partial upload silently drops every
-      # platform this run did not touch. Merge the existing lines back in first.
-      - name: Merge existing release checksums
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          chmod +x builds/common/merge-release-checksums.sh
-          ./builds/common/merge-release-checksums.sh "valkey-${{ github.event.inputs.version }}" ./release-assets/checksums.txt
-
-      # action-gh-release uploaded all six assets CONCURRENTLY with no per-file
-      # retry and published the release before anything was verified. On the
-      # 2026-09-17 MariaDB wave that step failed or stalled on 5 of 8 attempts
-      # ("Error saving asset", "Headers Timeout Error", "Error creating asset
-      # temp dir", and a 46-minute stall on the 450 MB linux-x64 archive that a
-      # hand-run `gh release upload` then finished in 44 seconds). The release
-      # is now created as a DRAFT, every asset is uploaded one at a time with
-      # retries, checksums.txt goes last, the upload is verified against it, and
-      # only then is the release published.
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Bound through env: a workflow input is attacker-controlled text,
-          # and an expression splices it into the script before bash sees it.
-          VERSION: ${{ github.event.inputs.version }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          mkdir -p ./release-notes
-          cat >./release-notes/body.md <<'RELEASE_NOTES'
-          ## Valkey __VERSION__
-
-          Valkey binaries for hostdb - all 5 platforms.
-
-          Valkey is a Linux Foundation-backed fork of Redis with BSD-3-Clause license.
-
-          ### Available Platforms
-          | Platform | Source |
-          |----------|--------|
-          | `linux-x64` | Built from source (Docker) |
-          | `linux-arm64` | Built from source (Docker + QEMU) |
-          | `darwin-x64` | Built from source (native macOS) |
-          | `darwin-arm64` | Built from source (native macOS) |
-          | `win32-x64` | Built from source (native Windows + MSYS2) |
-
-          ### Usage
-          ```bash
-          # Download URL pattern
-          https://github.com/__REPOSITORY__/releases/download/valkey-__VERSION__/valkey-__VERSION__-<platform>.tar.gz
-          ```
-
-          ### Checksums
-          See `checksums.txt` for SHA256 checksums.
-
-          ### License
-          Valkey is licensed under BSD-3-Clause, making it safe for commercial use.
-
-          ### Sources
-          - **Official Source**: [github.com/valkey-io/valkey](https://github.com/valkey-io/valkey)
-          RELEASE_NOTES
-
-          # The notes are written with placeholders so the heredoc carries no
-          # expression at all; fill them in from the env bindings above.
-          python3 - <<'FILL_PLACEHOLDERS'
-          import os
-
-          path = './release-notes/body.md'
-          with open(path, encoding='utf-8') as handle:
-              body = handle.read()
-          body = body.replace('__VERSION__', os.environ['VERSION'])
-          body = body.replace('__REPOSITORY__', os.environ['REPOSITORY'])
-          with open(path, 'w', encoding='utf-8') as handle:
-              handle.write(body)
-          FILL_PLACEHOLDERS
-
-          chmod +x builds/common/publish-release.sh
-          ./builds/common/publish-release.sh \
-            --tag "valkey-$VERSION" \
-            --title "Valkey $VERSION" \
-            --notes-file ./release-notes/body.md \
-            --assets-dir ./release-assets
-
-  # Update the releases manifest
-  upload-to-r2:
-    needs: release
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - name: Upload to R2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
-        run: pnpm tsx scripts/upload-to-r2.ts --tag "valkey-${{ github.event.inputs.version }}" --force
-
-  update-releases:
-    needs: upload-to-r2
-    # releases.json is one shared file committed to main and pushed to R2, and
-    # each run rebuilds the WHOLE manifest, so two of these at once is
-    # last-writer-wins: the loser's version silently disappears from the
-    # manifest. Serialize repo-wide across every engine.
-    #
-    # Trade-off: GitHub keeps only one PENDING entry per group, so a third
-    # simultaneous manifest job would be evicted. That is the strictly better
-    # failure: an evicted job leaves a version missing from releases.json, which
-    # publish.yml's drift gate catches before anything ships and one
-    # rebuild-releases.yml dispatch repairs, whereas the race it prevents
-    # silently reverts an already-published version with nothing to catch it.
-    concurrency:
-      group: hostdb-releases-manifest
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: main
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-
-      - name: Rebuild releases.json
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
-        run: pnpm tsx scripts/build-releases-json.ts --upload-r2
-
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add releases.json databases.json
-          git diff --staged --quiet && echo "No changes" && exit 0
-          git commit -m "chore: update releases.json"
-          git pull --rebase origin main
-          git push
