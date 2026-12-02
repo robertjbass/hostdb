@@ -14,7 +14,7 @@ while (($#)); do
     *) echo "Unknown argument: $1" >&2; exit 1 ;;
   esac
 done
-[[ "$version" = 1.0.0 ]] || { echo 'Only DocumentDB 1.0.0 is qualified by this recipe' >&2; exit 1; }
+[[ "$version" = 1.0.0 || "$version" = 1.2.0 ]] || { echo 'Unsupported DocumentDB build version' >&2; exit 1; }
 case "$platform" in
   linux-x64) docker_platform=linux/amd64 ;;
   linux-arm64) docker_platform=linux/arm64 ;;
@@ -31,7 +31,7 @@ if [[ -z "$cache_dir" || "$no_cache" = true ]]; then
 fi
 docker run --rm --platform "$docker_platform" --cpus "${BUILD_JOBS:-2}" \
   --memory "${BUILD_MEMORY:-3g}" --memory-swap "${BUILD_MEMORY:-3g}" \
-  -e BUILD_JOBS="${BUILD_JOBS:-2}" -e TARGET_PLATFORM="$platform" -e BUILD_FROM="${BUILD_FROM:-all}" \
+  -e BUILD_JOBS="${BUILD_JOBS:-2}" -e DOCDB_VERSION="$version" -e TARGET_PLATFORM="$platform" -e BUILD_FROM="${BUILD_FROM:-all}" \
   -v "$script_dir:/input:ro" -v "$output:/output" -v "$cache_dir:/build" ubuntu:22.04 \
   /bin/bash /input/build-native.sh
 archive="documentdb-${version}-${platform}.tar.gz"

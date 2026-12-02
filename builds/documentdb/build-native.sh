@@ -5,7 +5,11 @@ export DEBIAN_FRONTEND=noninteractive
 export BUILD_JOBS="${BUILD_JOBS:-2}"
 export MAKEFLAGS="-j${BUILD_JOBS}"
 export CARGO_BUILD_JOBS="$BUILD_JOBS"
-DOCDB_COMMIT=b0cb0dae85e8746f4e0b79c847894179b2f80d64
+case "${DOCDB_VERSION:?}" in
+  1.0.0) tag=v1.0-0; DOCDB_COMMIT=b0cb0dae85e8746f4e0b79c847894179b2f80d64; rust_version=1.95 ;;
+  1.2.0) tag=v1.2-0; DOCDB_COMMIT=965b6e7ad1c49aefb983a412a3fea0ff637cd7f1; rust_version=1.97 ;;
+  *) echo "Unsupported DocumentDB version: $DOCDB_VERSION" >&2; exit 1 ;;
+esac
 PG_VERSION=17.11
 PREFIX=/output/documentdb
 # A multi-platform download reuses the output directory. Never carry libraries
@@ -56,7 +60,7 @@ cmake -S mongo-c-driver-1.28.0 -B bson-build -DCMAKE_INSTALL_PREFIX=/build/bson 
   -DENABLE_STATIC=ON -DENABLE_TESTS=OFF -DENABLE_EXAMPLES=OFF
 cmake --build bson-build --parallel "$BUILD_JOBS"
 cmake --install bson-build
-clone_tag https://github.com/documentdb/documentdb.git v1.0-0 documentdb-source
+clone_tag https://github.com/documentdb/documentdb.git "$tag" documentdb-source
 test "$(git -C documentdb-source rev-parse HEAD)" = "$DOCDB_COMMIT"
 for module in pg_documentdb_core pg_documentdb pg_documentdb_extended_rum; do
   make -C "documentdb-source/$module" PG_CONFIG="$PG_CONFIG"
@@ -73,7 +77,7 @@ else
   test -f "$PREFIX/share/extension/documentdb.control"
   export PG_CONFIG="$PREFIX/bin/pg_config"
   export PATH="$PREFIX/bin:$PATH"
-  clone_tag https://github.com/documentdb/documentdb.git v1.0-0 documentdb-source
+  clone_tag https://github.com/documentdb/documentdb.git "$tag" documentdb-source
   test "$(git -C documentdb-source rev-parse HEAD)" = "$DOCDB_COMMIT"
 fi
 fetch_tar https://download.osgeo.org/postgis/source/postgis-3.6.0.tar.gz
@@ -89,15 +93,15 @@ cp -a LICENSE NOTICE licenses "$PREFIX/share/licenses/documentdb/"
 cp pg_documentdb_gw/NOTICE "$PREFIX/share/licenses/gateway-NOTICE"
 mkdir -p "$PREFIX/share/documentdb"
 cp documentdb-local/scripts/documentdb_install_getparameter_stub.sh "$PREFIX/share/documentdb/"
-# Match the official package's version injection, so the gateway identifies as 1.0.0.
-sed -i 's/^version = "0.1.0"$/version = "1.0.0"/' pg_documentdb_gw/Cargo.toml
+# Match the official package's version injection, so the gateway identifies with the requested release.
+sed -i 's/^version = "0.1.0"$/version = "'"$DOCDB_VERSION"'"/' pg_documentdb_gw/Cargo.toml
 curl --fail --location --retry 3 https://sh.rustup.rs -o /build/rustup.sh
-bash /build/rustup.sh -y --profile minimal --default-toolchain 1.95
+bash /build/rustup.sh -y --profile minimal --default-toolchain "$rust_version"
 export PATH="/root/.cargo/bin:$PATH"
 cd pg_documentdb_gw
 # Update only the local workspace package versions, preserving every locked
 # third-party dependency from the stable source release.
-sed -i '/name = "documentdb_.*"/{n;s/version = "0.1.0"/version = "1.0.0"/;}' Cargo.lock
+sed -i '/name = "documentdb_.*"/{n;s/version = "0.1.0"/version = "'"$DOCDB_VERSION"'"/;}' Cargo.lock
 cargo build --locked --release -p documentdb_gateway
 cp target/release/documentdb_gateway "$PREFIX/bin/"
 # Preserve notices from each additional source component, including static code.
@@ -111,5 +115,5 @@ for component in intelmath mongo-c-driver-1.28.0 pg_cron pgvector postgis-3.6.0;
 done
 /bin/bash /input/bundle-libraries.sh "$PREFIX"
 cat > "$PREFIX/.hostdb-metadata.json" <<META
-{"name":"documentdb","version":"1.0.0","platform":"${TARGET_PLATFORM}","source":"source-build","sourceCommit":"${DOCDB_COMMIT}","components":{"postgresql":"${PG_VERSION}","documentdb":"1.0.0","gateway":"1.0.0","pg_cron":"1.6.7","pgvector":"0.8.1","postgis":"3.6.0"}}
+{"name":"documentdb","version":"${DOCDB_VERSION}","platform":"${TARGET_PLATFORM}","source":"source-build","sourceCommit":"${DOCDB_COMMIT}","components":{"postgresql":"${PG_VERSION}","documentdb":"${DOCDB_VERSION}","gateway":"${DOCDB_VERSION}","pg_cron":"1.6.7","pgvector":"0.8.1","postgis":"3.6.0"}}
 META
