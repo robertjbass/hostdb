@@ -6,6 +6,12 @@ on:
       - '.github/workflows/qualify-documentdb.yml'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      version:
+        type: string
+        default: '1.0.0'
+env:
+  DOCDB_VERSION: ${{ inputs.version || '1.2.0' }}
 permissions:
   contents: read
 concurrency:
@@ -33,23 +39,23 @@ jobs:
         env:
           BUILD_JOBS: '2'
           BUILD_MEMORY: 5g
-        run: bash builds/documentdb/build-local.sh --version 1.0.0 --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/documentdb-build"
+        run: bash builds/documentdb/build-local.sh --version "$DOCDB_VERSION" --platform '${{ matrix.platform }}' --output "$RUNNER_TEMP/documentdb-build"
       - name: Verify complete artifact
         run: |
           bash builds/common/validate-binaries.sh documentdb "$RUNNER_TEMP/documentdb-build"
-          bash builds/common/check-platform-coverage.sh documentdb 1.0.0 '${{ matrix.platform }}' "$RUNNER_TEMP/documentdb-build"
+          bash builds/common/check-platform-coverage.sh documentdb "$DOCDB_VERSION" '${{ matrix.platform }}' "$RUNNER_TEMP/documentdb-build"
       - name: Install pinned official MongoDB test client
         run: npm install --prefix "$RUNNER_TEMP/documentdb-driver" --ignore-scripts --no-audit --no-fund mongodb@7.7.0
       - name: Relocate and qualify native runtime
         run: |
           mkdir -p "$RUNNER_TEMP/relocated bundle"
-          tar -xzf "$RUNNER_TEMP/documentdb-build/documentdb-1.0.0-${{ matrix.platform }}.tar.gz" -C "$RUNNER_TEMP/relocated bundle"
-          MONGODB_MODULE_PATH="$RUNNER_TEMP/documentdb-driver/node_modules/mongodb" node builds/documentdb/smoke-test.ts "$RUNNER_TEMP/relocated bundle/documentdb"
+          tar -xzf "$RUNNER_TEMP/documentdb-build/documentdb-${DOCDB_VERSION}-${{ matrix.platform }}.tar.gz" -C "$RUNNER_TEMP/relocated bundle"
+          MONGODB_MODULE_PATH="$RUNNER_TEMP/documentdb-driver/node_modules/mongodb" node builds/documentdb/smoke-test.ts "$RUNNER_TEMP/relocated bundle/documentdb" "$DOCDB_VERSION"
       - uses: actions/upload-artifact@v4
         with:
-          name: documentdb-1.0.0-${{ matrix.platform }}
+          name: documentdb-${{ env.DOCDB_VERSION }}-${{ matrix.platform }}
           path: |
-            ${{ runner.temp }}/documentdb-build/documentdb-1.0.0-*.tar.gz
-            ${{ runner.temp }}/documentdb-build/documentdb-1.0.0-*.sha256
+            ${{ runner.temp }}/documentdb-build/documentdb-${{ env.DOCDB_VERSION }}-*.tar.gz
+            ${{ runner.temp }}/documentdb-build/documentdb-${{ env.DOCDB_VERSION }}-*.sha256
           if-no-files-found: error
           retention-days: 14

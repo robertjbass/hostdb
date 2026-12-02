@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.2] - 2026-12-02
+
+### Added
+
+- Support building and qualifying standalone DocumentDB 1.2.0 on Linux x64 and ARM64.
+
 ## [0.51.1] - 2026-11-28
 
 ### Added
