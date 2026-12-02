@@ -2,6 +2,16 @@
   "$schema": "../../schemas/sources.schema.json",
   "database": "documentdb",
   "versions": {
+    "1.2.0": {
+      "linux-x64": {
+        "sourceType": "build-required",
+        "note": "Native Linux build from v1.2-0 at 965b6e7ad1c49aefb983a412a3fea0ff637cd7f1, qualification run 46939189372."
+      },
+      "linux-arm64": {
+        "sourceType": "build-required",
+        "note": "Native Linux build from v1.2-0 at 965b6e7ad1c49aefb983a412a3fea0ff637cd7f1, qualification run 46939189372."
+      }
+    },
     "1.0.0": {
       "linux-x64": {
         "sourceType": "build-required",
@@ -18,7 +28,7 @@
     }
   },
   "notes": {
-    "source": "https://github.com/documentdb/documentdb/releases/tag/v1.0-0",
+    "source": "https://github.com/documentdb/documentdb/releases",
     "runtime": "One native bundle containing PostgreSQL, DocumentDB extensions, and the official Rust MongoDB wire gateway. No runtime Docker requirement.",
     "compatibility": "Do not substitute FerretDB's PostgreSQL-DocumentDB artifact. Do not extract the Debian 13 official image: its glibc exceeds HostDB's 2.35 floor."
   }
