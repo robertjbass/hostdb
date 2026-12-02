@@ -390,6 +390,11 @@ describe('standalone DocumentDB catalog', () => {
   test('resolves only the advertised stable line without changing FerretDB backend versions', () => {
     assert.equal(resolveVersion('documentdb', '1'), '1.0.0')
     assert.equal(resolveVersion('documentdb', '1.0.0'), '1.0.0')
+    assert.equal(resolveVersion('documentdb', '1.2.0'), '1.2.0')
+    assert.deepEqual(getAvailablePlatforms('documentdb', '1.2.0').sort(), [
+      'linux-arm64',
+      'linux-x64',
+    ])
     assert.equal(resolveVersion('documentdb', '2'), null)
     assert.equal(resolveVersion('postgresql-documentdb', '17'), '17-0.107.0')
     assert.deepEqual(getAvailablePlatforms('documentdb', '1.0.0').sort(), [

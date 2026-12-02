@@ -132,6 +132,23 @@
       }
     },
     "documentdb": {
+      "1.2.0": {
+        "version": "1.2.0",
+        "releaseTag": "documentdb-1.2.0",
+        "releasedAt": "2026-12-02T19:12:33Z",
+        "platforms": {
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/documentdb-1.2.0/documentdb-1.2.0-linux-arm64.tar.gz",
+            "sha256": "9c256168cfde333cb24f916a38caa97b8d1cdeb9152151937e9f6dc199e43a59",
+            "size": 53991279
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/documentdb-1.2.0/documentdb-1.2.0-linux-x64.tar.gz",
+            "sha256": "f48ef34ff12d743a8062f7319a877292902d7a6cb0f6ac0e64d90d81927cda90",
+            "size": 54844996
+          }
+        }
+      },
       "1.0.0": {
         "version": "1.0.0",
         "releaseTag": "documentdb-1.0.0",

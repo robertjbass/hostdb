@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.3] - 2026-12-02
+
+### Added
+
+- Standalone DocumentDB 1.2.0 is available by exact version on Linux x64 and ARM64. The existing major 1 alias still resolves to 1.0.0.
+
 ## [0.51.2] - 2026-12-02
 
 ### Added

@@ -120,6 +120,10 @@ databases:
     defaults:
       '1': '1.0.0'
     versions:
+      1.2.0:
+        platforms:
+          - linux-x64
+          - linux-arm64
       1.0.0: true
     platforms:
       - linux-x64
