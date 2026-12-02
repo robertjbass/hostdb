@@ -36,8 +36,15 @@ const { MongoClient } = createRequire(import.meta.url)(
 const metadata = JSON.parse(
   readFileSync(join(bundle, '.hostdb-metadata.json'), 'utf8'),
 )
-assert.equal(metadata.version, '1.0.0')
-assert.equal(metadata.sourceCommit, 'b0cb0dae85e8746f4e0b79c847894179b2f80d64')
+const expectedVersion = process.argv[3] ?? '1.0.0'
+assert.ok(['1.0.0', '1.2.0'].includes(expectedVersion))
+assert.equal(metadata.version, expectedVersion)
+assert.equal(
+  metadata.sourceCommit,
+  expectedVersion === '1.2.0'
+    ? '965b6e7ad1c49aefb983a412a3fea0ff637cd7f1'
+    : 'b0cb0dae85e8746f4e0b79c847894179b2f80d64',
+)
 const root = mkdtempSync(join(tmpdir(), 'docdb-native-'))
 const data = join(root, 'data')
 const socket = join(root, 'socket')
@@ -137,7 +144,12 @@ async function stopGateway() {
   }
 }
 try {
-  assert.match(run('documentdb_gateway', ['--version']), /1\.0\.0/)
+  assert.ok(
+    run('documentdb_gateway', ['--version'])
+      .trim()
+      .split(/\s+/)
+      .includes(expectedVersion),
+  )
   run('initdb', [
     '-D',
     data,
@@ -196,7 +208,7 @@ try {
   )
   assert.equal(
     sql("SELECT extversion FROM pg_extension WHERE extname='documentdb';"),
-    '1.0-0',
+    expectedVersion === '1.2.0' ? '1.2-0' : '1.0-0',
   )
   sql(
     'CREATE ROLE spindb_gateway LOGIN; GRANT documentdb_admin_role, documentdb_readwrite_role, documentdb_readonly_role TO spindb_gateway;',
