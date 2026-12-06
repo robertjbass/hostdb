@@ -1796,8 +1796,8 @@
           },
           "linux-arm64": {
             "url": "https://registry.layerbase.host/postgresql-18.7.0/postgresql-18.7.0-linux-arm64.tar.gz",
-            "sha256": "dceb6a8bbe569505b0b7e6e27dd356200e693fe17173343dc9d89a878e3fe958",
-            "size": 12136394
+            "sha256": "e435e518a4de971e15fe9eb301b51483470826eb353f9732edeff800a8ea0bab",
+            "size": 26016894
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-18.7.0/postgresql-18.7.0-linux-x64.tar.gz",
