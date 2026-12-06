@@ -1769,8 +1769,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-linux-x64.tar.gz",
-            "sha256": "b5961362e4be10685eb5b6af1eef261e4250dde9d2ba85ce8956ba85fcdf6853",
-            "size": 25914347
+            "sha256": "2f1f1c6f7c72107187f4078415f56732f81d0c355603752adb36fc22a61335bf",
+            "size": 39854648
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-win32-x64.zip",
