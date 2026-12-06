@@ -1975,8 +1975,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-17.10.0/postgresql-17.10.0-linux-x64.tar.gz",
-            "sha256": "36a05836ea7673544f2aef12d204d7cb326f4af142ab0d570556e3554a47bc1f",
-            "size": 11848735
+            "sha256": "12a0ec4acd84cd604c7b5e214096e79473fe550070d4c4284d1983e5409a6789",
+            "size": 25791413
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-17.10.0/postgresql-17.10.0-win32-x64.zip",
