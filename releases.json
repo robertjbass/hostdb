@@ -1879,8 +1879,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-18.4.0/postgresql-18.4.0-linux-x64.tar.gz",
-            "sha256": "9f587cf1f686ae01202dfbb2259d6da84464bde3b82878f47814b8a5ae6704b6",
-            "size": 12257076
+            "sha256": "461c82e31a09029049a06b5dcc897df68c320c28330e3d368ef84e5f471269b5",
+            "size": 37846947
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-18.4.0/postgresql-18.4.0-win32-x64.zip",
