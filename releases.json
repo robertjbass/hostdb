@@ -1970,8 +1970,8 @@
           },
           "linux-arm64": {
             "url": "https://registry.layerbase.host/postgresql-17.10.0/postgresql-17.10.0-linux-arm64.tar.gz",
-            "sha256": "b451333d1bd939f225cb116540dca86213e3d9bc239da4edd09140cab2df8271",
-            "size": 11680624
+            "sha256": "2b4de36f68223d9fdd731c0fee5ab16528681009a2c2ef93e303963ea55c4a2c",
+            "size": 25561919
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-17.10.0/postgresql-17.10.0-linux-x64.tar.gz",
