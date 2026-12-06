@@ -153,6 +153,13 @@ COPY --from=builder /opt/postgresql /opt/postgresql
 
 WORKDIR /opt/postgresql
 
+# Keep the SONAME links and the matching ICU data from the target image.
+RUN set -eu; \
+    for lib in libicui18n libicuuc libicudata; do \
+        cp -a /usr/lib/*-linux-gnu/"$lib".so.70* lib/; \
+    done; \
+    install -Dm644 /usr/share/doc/libicu70/copyright licenses/icu/copyright
+
 # Fix RPATH on all ELF binaries to use $ORIGIN-relative paths
 # This ensures binaries find their bundled libraries regardless of install location
 RUN find /opt/postgresql/bin -type f -executable | while read bin; do \
@@ -164,6 +171,14 @@ RUN find /opt/postgresql/bin -type f -executable | while read bin; do \
         if file "$lib" | grep -q "ELF"; then \
             patchelf --set-rpath '$ORIGIN' "$lib" 2>/dev/null || true; \
         fi; \
+    done
+
+# A system ICU in the packager would otherwise hide missing links in lib/.
+RUN set -eu; \
+    resolved="$(ldd bin/postgres)"; \
+    for lib in libicui18n libicuuc libicudata; do \
+        path="$(echo "$resolved" | awk -v name="$lib.so.70" '$1 == name {print $3}')"; \
+        test "$(realpath -e "$path")" = "$(realpath -e "lib/$lib.so.70")"; \
     done
 
 # Map Docker TARGETARCH to hostdb platform naming

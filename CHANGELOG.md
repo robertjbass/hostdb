@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.4] - 2026-12-06
+
+### Fixed
+
+- Linux PostgreSQL source builds now bundle the ICU runtime so PostgreSQL can start on systems without ICU 70 installed.
+
 ## [0.51.3] - 2026-12-02
 
 ### Added
