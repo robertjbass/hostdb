@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.51.5] - 2026-12-09
+
+### Security
+
+- Valkey 9.0.9 and 8.0.14 are available by exact version. They carry the upstream fixes for the December 2026 Valkey security advisories (use-after-free and heap overflow bugs reachable through RESTORE, FUNCTION RESTORE, the script debugger, HSETEX and Sentinel). The shared 8, 8.0, 9 and 9.0 aliases keep selecting 8.0.10 and 9.0.5 so existing databases retain their binary.
+
 ## [0.51.4] - 2026-12-06
 
 ### Fixed
