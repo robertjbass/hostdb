@@ -3027,6 +3027,38 @@
       }
     },
     "valkey": {
+      "9.0.9": {
+        "version": "9.0.9",
+        "releaseTag": "valkey-9.0.9",
+        "releasedAt": "2026-12-09T18:11:34Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/valkey-9.0.9/valkey-9.0.9-darwin-arm64.tar.gz",
+            "sha256": "b7ea39a15dc0c6461007f8d7859e9cdeeec721c4b679ac69db78c1007b734a5c",
+            "size": 4173020
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.0.9/valkey-9.0.9-darwin-x64.tar.gz",
+            "sha256": "6c227dba7124d3fe2c9ef4cdbc4dc34b2f9b2823f530e7bc43b60fc2d40de2c2",
+            "size": 4092119
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/valkey-9.0.9/valkey-9.0.9-linux-arm64.tar.gz",
+            "sha256": "21d1be21faca0c1d2fc82abe6781e267a31ed638650ae506fabf6fa7d69dd449",
+            "size": 13818916
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.0.9/valkey-9.0.9-linux-x64.tar.gz",
+            "sha256": "91c13c36cf8d758adc61e7d0a62d81b17804e6834db4f4584a6d40f76d9d19d3",
+            "size": 13780302
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.0.9/valkey-9.0.9-win32-x64.zip",
+            "sha256": "d25f43fa747a436743a5747ea9dd917e37cde65d3081283dc4f3790217e2650f",
+            "size": 19428197
+          }
+        }
+      },
       "9.0.8": {
         "version": "9.0.8",
         "releaseTag": "valkey-9.0.8",
