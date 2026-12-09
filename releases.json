@@ -3155,6 +3155,38 @@
           }
         }
       },
+      "8.0.14": {
+        "version": "8.0.14",
+        "releaseTag": "valkey-8.0.14",
+        "releasedAt": "2026-12-09T18:01:27Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/valkey-8.0.14/valkey-8.0.14-darwin-arm64.tar.gz",
+            "sha256": "4a9a977c69a78b0a537a55fb98952cf32607dcb36656b22ab206fd7a0b13dbd4",
+            "size": 4055349
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/valkey-8.0.14/valkey-8.0.14-darwin-x64.tar.gz",
+            "sha256": "a45998d95b14baefa5a1738479cfabdfaf9b8316a455555cebba92d315e75fed",
+            "size": 3957601
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/valkey-8.0.14/valkey-8.0.14-linux-arm64.tar.gz",
+            "sha256": "521171963dda24039d9a2383b33de2bee2c9aa4548f6ef458b7c83158488b757",
+            "size": 12855730
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/valkey-8.0.14/valkey-8.0.14-linux-x64.tar.gz",
+            "sha256": "d84bb82b8eb0ce5bd830ebba2110ea8eedd15fc335a54cb6008bb74ee871ff07",
+            "size": 12783966
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/valkey-8.0.14/valkey-8.0.14-win32-x64.zip",
+            "sha256": "ca0eedeef176a6056f02204da34a90527ffcaf61d9b2cb7aa5430acb56dcaf01",
+            "size": 17299615
+          }
+        }
+      },
       "8.0.10": {
         "version": "8.0.10",
         "releaseTag": "valkey-8.0.10",
