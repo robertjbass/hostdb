@@ -2648,7 +2648,8 @@
             "sha256": "ab80cb9b41d31c915b2d3c1ca7b439c9516888b36da152a414b7a3c10721aa00",
             "size": 12647272
           }
-        }
+        },
+        "deprecated": true
       },
       "7.4.10": {
         "version": "7.4.10",
