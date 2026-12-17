@@ -47,13 +47,15 @@ RUN curl -fsSL "https://download.redis.io/releases/redis-${VERSION}.tar.gz" \
 
 WORKDIR /build/redis-src
 
-# Build Redis
-# Redis uses a simple Makefile - no cmake/autoconf needed
+# Build Redis core only (src/). Since 8.12 the top-level `make` also builds the
+# bundled modules (RediSearch, RedisJSON, RedisBloom, RedisTimeSeries), which
+# need cargo, cmake and python3. Building src/ directly produces the same
+# core-only server as earlier versions on every line.
 # BUILD_TLS=yes enables TLS support
-RUN make -j$(nproc) BUILD_TLS=yes
+RUN make -C src -j$(nproc) BUILD_TLS=yes
 
 # Install to /opt/redis
-RUN make PREFIX=/opt/redis install
+RUN make -C src PREFIX=/opt/redis BUILD_TLS=yes install
 
 # Copy additional useful files
 RUN cp redis.conf /opt/redis/ \
