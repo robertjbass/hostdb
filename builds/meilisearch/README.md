@@ -4,6 +4,9 @@ Download and repackage Meilisearch binaries for distribution via GitHub Releases
 
 ## Supported Versions
 
+- 1.57.0
+- 1.52.0
+- 1.43.1
 - 1.33.1
 
 ## Supported Platforms

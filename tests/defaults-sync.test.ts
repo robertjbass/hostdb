@@ -105,9 +105,11 @@ const SNAPSHOT: Record<string, Record<string, string>> = {
     '1.33': '1.33.1',
     '1.43': '1.43.1',
     '1.52': '1.52.0',
+    '1.57': '1.57.0',
     '1.33.1': '1.33.1',
     '1.43.1': '1.43.1',
     '1.52.0': '1.52.0',
+    '1.57.0': '1.57.0',
   },
   mongodb: {
     // '8' stays pinned to the 8.0 LTS line by the defaults block; without it a bare

@@ -2,6 +2,38 @@
   "$schema": "../../schemas/sources.schema.json",
   "database": "meilisearch",
   "versions": {
+    "1.57.0": {
+      "linux-x64": {
+        "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-linux-amd64",
+        "format": "binary",
+        "sourceType": "official",
+        "sha256": "cc5c8825d6effd5295c534fd2fb92f14410eb9a14a88a012805cb239f2dc7969"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-linux-aarch64",
+        "format": "binary",
+        "sourceType": "official",
+        "sha256": "0e670a95eda37bf53afb04d495d8647a1a68708b1688f31ac89cbf5851152779"
+      },
+      "darwin-x64": {
+        "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-macos-amd64",
+        "format": "binary",
+        "sourceType": "official",
+        "sha256": "253ecf09ab119847af7dcc9ebdb233cbe5d612bfe73925008ee87f7c5572ebd5"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-macos-apple-silicon",
+        "format": "binary",
+        "sourceType": "official",
+        "sha256": "fdf28ee5e71bf0bad35d1a95b17cee87e635c80d8985954ecb637c7de90b83c9"
+      },
+      "win32-x64": {
+        "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.57.0/meilisearch-windows-amd64.exe",
+        "format": "binary",
+        "sourceType": "official",
+        "sha256": "032cd009e73a16ff77bbbf1fc911a03d6f8672f57e02d8a43310c63732bf6888"
+      }
+    },
     "1.52.0": {
       "linux-x64": {
         "url": "https://github.com/meilisearch/meilisearch/releases/download/v1.52.0/meilisearch-linux-amd64",
