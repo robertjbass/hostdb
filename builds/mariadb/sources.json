@@ -2,6 +2,29 @@
   "$schema": "../../schemas/sources.schema.json",
   "database": "mariadb",
   "versions": {
+    "13.1.2": {
+      "linux-x64": {
+        "url": "https://archive.mariadb.org/mariadb-13.1.2/bintar-linux-systemd-x86_64/mariadb-13.1.2-linux-systemd-x86_64.tar.gz",
+        "format": "tar.gz",
+        "sourceType": "official",
+        "sha256": "649ae1ea36f381cdcb8e11694637eca3106ec81ac4cd7e3c813d6192b2d6de38"
+      },
+      "linux-arm64": {
+        "sourceType": "build-required"
+      },
+      "darwin-x64": {
+        "sourceType": "build-required"
+      },
+      "darwin-arm64": {
+        "sourceType": "build-required"
+      },
+      "win32-x64": {
+        "url": "https://archive.mariadb.org/mariadb-13.1.2/winx64-packages/mariadb-13.1.2-winx64.zip",
+        "format": "zip",
+        "sourceType": "official",
+        "sha256": "199c17101936a5802731b3268e36a57c479c0c6eef0c85494a53c8668047ff90"
+      }
+    },
     "13.0.2": {
       "linux-x64": {
         "url": "https://archive.mariadb.org/mariadb-13.0.2/bintar-linux-systemd-x86_64/mariadb-13.0.2-linux-systemd-x86_64.tar.gz",
@@ -186,6 +209,29 @@
         "sha256": "75332dc1f437d9ecee253c2d751d02a69628b109ddd031006f8a8d9ba59dbe0d"
       }
     },
+    "11.4.14": {
+      "linux-x64": {
+        "url": "https://archive.mariadb.org/mariadb-11.4.14/bintar-linux-systemd-x86_64/mariadb-11.4.14-linux-systemd-x86_64.tar.gz",
+        "format": "tar.gz",
+        "sourceType": "official",
+        "sha256": "6fa13ea11d07a53ae4795c8c3736dc5aa99c2ef22ece754cff07363dc1faba0d"
+      },
+      "linux-arm64": {
+        "sourceType": "build-required"
+      },
+      "darwin-x64": {
+        "sourceType": "build-required"
+      },
+      "darwin-arm64": {
+        "sourceType": "build-required"
+      },
+      "win32-x64": {
+        "url": "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip",
+        "format": "zip",
+        "sourceType": "official",
+        "sha256": "9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df"
+      }
+    },
     "11.4.13": {
       "linux-x64": {
         "url": "https://archive.mariadb.org/mariadb-11.4.13/bintar-linux-systemd-x86_64/mariadb-11.4.13-linux-systemd-x86_64.tar.gz",
@@ -256,6 +302,29 @@
         "format": "zip",
         "sourceType": "official",
         "sha256": "b7c11d38657f16b837e68199d73670510aadb78f42dfa5d5fdea31a7aab342e3"
+      }
+    },
+    "10.11.20": {
+      "linux-x64": {
+        "url": "https://archive.mariadb.org/mariadb-10.11.20/bintar-linux-systemd-x86_64/mariadb-10.11.20-linux-systemd-x86_64.tar.gz",
+        "format": "tar.gz",
+        "sourceType": "official",
+        "sha256": "3e28539f79de3ca9df72f4a4b93f9092eb4f05a9648391ddf37c44fb4ed84727"
+      },
+      "linux-arm64": {
+        "sourceType": "build-required"
+      },
+      "darwin-x64": {
+        "sourceType": "build-required"
+      },
+      "darwin-arm64": {
+        "sourceType": "build-required"
+      },
+      "win32-x64": {
+        "url": "https://archive.mariadb.org/mariadb-10.11.20/winx64-packages/mariadb-10.11.20-winx64.zip",
+        "format": "zip",
+        "sourceType": "official",
+        "sha256": "aad30008fd9ce30c12366edc6414920d8596e69d7db94de50c63642a6e2982c3"
       }
     },
     "10.11.19": {
