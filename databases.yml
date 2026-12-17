@@ -832,7 +832,8 @@ databases:
       8.4.5: true
       8.4.0: true
       7.4.12:
-        note: Security patch for the 7.4 line (cluster bus PUBLISH heap overflow; also carries the 7.4.11 fixes). Linux and macOS only; no upstream Windows package yet. NOT deprecated only so the release workflow dropdown can build it; sync:versions skips deprecated versions. RSALv2/SSPLv1 still forbids offering Redis as a competing managed service, so use 7.2.x (BSD) for managed-service use cases.
+        deprecated: true
+        note: Deprecated; RSALv2/SSPLv1 license forbids offering Redis as a competing managed service. Latest 7.4 security patch (cluster bus PUBLISH heap overflow, plus the 7.4.11 fixes), Linux and macOS only since upstream has no Windows package. Use 7.2.x (BSD) for managed-service use cases, or 7.4.12 only for self-contained app use.
         platforms:
           - linux-x64
           - linux-arm64
