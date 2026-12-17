@@ -7,13 +7,15 @@ on:
         type: choice
         required: true
         default: 1.2.0
-        options: [1.2.0]
+        options:
+          - 1.2.0
+          - 1.0.0
       platforms:
         description: Publish the complete qualified Linux platform set
         type: choice
         required: true
         default: all
-        options: [all]
+        options: [ all ]
 permissions:
   contents: read
 concurrency:

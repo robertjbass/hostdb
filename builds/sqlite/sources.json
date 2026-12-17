@@ -2,6 +2,34 @@
   "$schema": "../../schemas/sources.schema.json",
   "database": "sqlite",
   "versions": {
+    "3.55.0": {
+      "linux-x64": {
+        "sourceType": "build-required",
+        "sourceUrl": "https://sqlite.org/2026/sqlite-amalgamation-3550000.zip",
+        "sha3_256": "d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214",
+        "note": "Official binaries require GLIBC 2.38+; build from source for Ubuntu 20.04+ compatibility"
+      },
+      "linux-arm64": {
+        "sourceType": "build-required",
+        "sourceUrl": "https://sqlite.org/2026/sqlite-amalgamation-3550000.zip",
+        "sha3_256": "d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214"
+      },
+      "darwin-x64": {
+        "url": "https://sqlite.org/2026/sqlite-tools-osx-x64-3550000.zip",
+        "format": "zip",
+        "sha3_256": "33dcccff02e5f94fdc3e716e73e065a6fc8905c584c1f5ebc07382a8dce2dbb2"
+      },
+      "darwin-arm64": {
+        "url": "https://sqlite.org/2026/sqlite-tools-osx-arm64-3550000.zip",
+        "format": "zip",
+        "sha3_256": "0317daee1cd64cae4f4e2dd7b973ee5a1a2cb1cbdd070bfc8e14b86be36a0510"
+      },
+      "win32-x64": {
+        "url": "https://sqlite.org/2026/sqlite-tools-win-x64-3550000.zip",
+        "format": "zip",
+        "sha3_256": "44f171f4e6a60b71f07863c30047862cf0a0d0dc980e9db2c11bb14ed447d890"
+      }
+    },
     "3.53.4": {
       "linux-x64": {
         "sourceType": "build-required",
