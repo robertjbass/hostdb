@@ -11,23 +11,23 @@ Ordered by impact. Work through top-to-bottom.
 ### Tier 1 — Security + Critical Fixes
 
 - [ ] **PostgreSQL 15.15→15.17, 16.11→16.13, 17.7→17.9, 18.1→18.3** — Quarterly security/bugfix release. Most popular engine, 2 patches behind across all 4 lines. Patch bumps only (sources.json + databases.yml).
-- [ ] **Valkey 8.0.6 → 8.0.7** — CVE-2026-21863 security fix. Patch bump only.
-- [ ] **Redis 8.4.0 → 8.4.2** — Security fixes. Patch bump only.
+- [x] **Valkey 8.0.x** - done 2026-12-17 (hostdb 0.52.0): the 8 and 8.0 aliases select 8.0.14, the December 2026 security patch.
+- [x] **Redis 8.4.x** - done 2026-12-17 (hostdb 0.52.0): 8.4.10 by exact version on Linux and macOS (no Windows package upstream); the 8 and 8.4 aliases still select 8.4.5.
 
 ### Tier 2 — High Impact, Low Effort
 
-- [ ] **SQLite 3.51.2 → 3.52.0** — Fixes 15-year-old corruption bug. Single-binary engine, trivially updated.
+- [x] **SQLite** - done 2026-12-17 (hostdb 0.52.0): 3.55.0 is the 3 default, fixing the 3.54.0 CVEs.
 - [ ] **DuckDB 1.4.3 → 1.5.0** — Hot engine, rapidly growing user base. New minor release (March 9, 2026). Also patch 1.4.3 → 1.4.4 in existing line.
 - [x] **MariaDB 10.11.x, 11.4.x, 11.8.x** - done 2026-09-17 (hostdb 0.43.0), now at 10.11.19 / 11.4.13 / 11.8.9, the Aug 2026 quarterly maintenance patches.
 
 ### Tier 3 — New Major Versions
 
 - [ ] **SurrealDB 3.0.3** — Major version jump (Feb 17, 2026). 2.x likely superseded. Add 3.0, deprecate 2.3.2 (same pattern as MySQL).
-- [ ] **Meilisearch 1.36.0** — Three minor versions behind. Fast-moving project.
+- [x] **Meilisearch** - done 2026-12-17 (hostdb 0.52.0): 1.57.0 by exact version; 1.58+ needs GLIBC 2.39, above the 2.35 floor.
 
 ### Tier 4 — Can Wait
 
-- [ ] **Valkey 9.0.1 → 9.0.3** — Patch bump
+- [x] **Valkey 9.0.x** - done 2026-12-17 (hostdb 0.52.0): the 9 and 9.0 aliases select 9.0.9; 9.2.2 added by exact version.
 - [ ] **MongoDB 8.0.17 → 8.0.19** — Patch bump
 - [ ] **CockroachDB 25.4.2 → 25.4.6** — Patch bump
 - [ ] **TigerBeetle 0.16.70 → 0.16.76** — Patch bump
@@ -37,7 +37,7 @@ Ordered by impact. Work through top-to-bottom.
 - [ ] **Weaviate 1.35.7 → 1.36.4** — New minor release
 - [ ] **CockroachDB 26.1.0** — New Innovation release
 - [ ] **Valkey 8.1.6** — New minor line (not yet hosted)
-- [ ] **Redis 8.6.0** — New minor line (not yet hosted)
+- [x] **Redis 8.12** - done 2026-12-17 (hostdb 0.52.0): 8.12.2 by exact version on all platforms.
 - [x] **MariaDB 12.x / 13.x** - done 2026-09-17 (hostdb 0.43.0): 12.3.3 added as the newest LTS line and 13.0.2 as the current GA rolling release.
 
 ---
