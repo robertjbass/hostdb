@@ -2500,6 +2500,33 @@
       }
     },
     "redis": {
+      "8.4.10": {
+        "version": "8.4.10",
+        "releaseTag": "redis-8.4.10",
+        "releasedAt": "2026-12-17T16:45:30Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-darwin-arm64.tar.gz",
+            "sha256": "39631d9615522542e09e51d1cc55e7a866f8f14ca50e18365c6a3795cfaf31e5",
+            "size": 4236050
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-darwin-x64.tar.gz",
+            "sha256": "65032ecc14593618dc2ab513c8586633b3ffcad8dad5035100ec50dd12200c1c",
+            "size": 4163867
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-linux-arm64.tar.gz",
+            "sha256": "94d26db58af9f94c95ae1fe720c87bd20e5938b41578c7b54775131b05527058",
+            "size": 13837351
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-linux-x64.tar.gz",
+            "sha256": "23d0f124bbcafe65d384beaaecd7d6dec8aee231a7f1ac6837efc39dbb6e0406",
+            "size": 13751850
+          }
+        }
+      },
       "8.4.5": {
         "version": "8.4.5",
         "releaseTag": "redis-8.4.5",
