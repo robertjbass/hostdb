@@ -1066,9 +1066,10 @@
       "protocol": null,
       "note": "",
       "defaults": {
-        "3": "3.53.4"
+        "3": "3.55.0"
       },
       "versions": {
+        "3.55.0": true,
         "3.53.4": true,
         "3.53.1": true,
         "3.51.2": true
