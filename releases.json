@@ -978,6 +978,38 @@
       }
     },
     "meilisearch": {
+      "1.57.0": {
+        "version": "1.57.0",
+        "releaseTag": "meilisearch-1.57.0",
+        "releasedAt": "2026-12-17T16:12:56Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-darwin-arm64.tar.gz",
+            "sha256": "6724838a1eeccc0ac683fb28934f03344243669105ad11dad33eeec71ca7b13c",
+            "size": 92725272
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-darwin-x64.tar.gz",
+            "sha256": "9443c099bd127a29f6cfe4dcb395bae6d2669376d1943d867d5384082e195dd3",
+            "size": 91723821
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-linux-arm64.tar.gz",
+            "sha256": "6398d25c6b7f6d09caaf5dbf48d6d0754c48fcd773c25b1df90c9164bfe7b14e",
+            "size": 91426996
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-linux-x64.tar.gz",
+            "sha256": "6acc8162e1e23fbd166dac1b88aca10ee2ff184db1b9b1f3873e497ec12a22b3",
+            "size": 92866141
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-win32-x64.zip",
+            "sha256": "57c543b433113072729e8ab0772a7d3bc8b0bfcf72bf0524d029d1fb54a1cb0a",
+            "size": 91366001
+          }
+        }
+      },
       "1.52.0": {
         "version": "1.52.0",
         "releaseTag": "meilisearch-1.52.0",
