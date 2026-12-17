@@ -265,6 +265,7 @@ const SNAPSHOT: Record<string, Record<string, string>> = {
     '9.0.5': '9.0.5',
     '9.0.8': '9.0.8',
     '9.0.9': '9.0.9',
+    '9.2.2': '9.2.2',
   },
   weaviate: {
     '1': '1.38.8',
