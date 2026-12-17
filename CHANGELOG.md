@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.52.0] - 2026-12-17
+
+### Security
+
+- SQLite 3.55.0 is available on all platforms and is now the default for the 3 alias (previously 3.53.4). It includes the ten CVEs fixed upstream in 3.54.0 (CVE-2026-119371 through CVE-2026-119379 and CVE-2026-119591: stack exhaustion, FTS3/FTS5 heap overflows and use-after-free, WAL information disclosure, authorizer bypass and R-Tree use-after-free). Upstream dropped `sqlite3_analyzer`, so the macOS 3.55.0 archives no longer include it.
+- The Valkey 8 and 8.0 aliases now select 8.0.14, and the 9 and 9.0 aliases select 9.0.9 (previously 8.0.10 and 9.0.5). Both carry the December 2026 Valkey security fixes. Databases already pinned to an exact patch keep it.
+- Valkey 9.2.2 is available by exact version and through the 9.2 prefix, starting the 9.2 line with the same December 2026 security fixes.
+- MariaDB 10.11.20 and 11.4.14 are available by exact version with the November 2026 upstream security fixes (13 CVEs in 11.4.14, plus authentication handshake and proxy protocol hardening). MariaDB 13.1.2, the first stable 13.1 rolling release, is available alongside 13.0.2. The 10.11 and 11.4 aliases keep selecting 10.11.19 and 11.4.13.
+- Redis 8.12.2 (all platforms), 8.4.10 and 7.4.12 (Linux and macOS) are available by exact version. They fix the December 2026 Redis advisories: Lua debugger use-after-free, Sentinel config injection, ACL revocation, and the 7.4 cluster bus PUBLISH heap overflow. 7.4.12 is deprecated like the rest of the 7.4 line. The 7, 7.2, 7.4, 8 and 8.4 aliases keep their previous patches.
+- MySQL 26.10.0.1, the November 2026 Innovation security update, is available by exact version and through the 26 and 26.10 prefixes on Linux x64 and ARM64, macOS ARM64 and Windows x64. The 8, 8.4, 9 and 9.7 aliases are unchanged.
+- Meilisearch 1.57.0 is available by exact version. It fixes CVE-2026-132750. The 1 alias keeps selecting 1.52.0. Later releases are held back because their Linux binaries need GLIBC 2.39.
+
+### Added
+
+- DuckDB 2.0.1, an upstream bug fix release, is available by exact version. The 2 and new 2.0 aliases keep selecting 2.0.0.
+
+### Changed
+
+- The DocumentDB release workflow dropdown lists every enabled version again.
+
 ## [0.51.5] - 2026-12-09
 
 ### Security
