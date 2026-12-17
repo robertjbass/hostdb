@@ -380,6 +380,7 @@ databases:
     defaults:
       '1': '1.52.0'
     versions:
+      1.57.0: true
       1.52.0: true
       1.43.1: true
       1.33.1: true
