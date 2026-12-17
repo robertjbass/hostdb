@@ -105,6 +105,12 @@ describe('resolveVersion — defaults policy', () => {
     assert.equal(resolveVersion('mysql', '9.7'), '9.7.2')
   })
 
+  test('MySQL 26.10 Innovation resolves only when asked for explicitly', () => {
+    assert.equal(resolveVersion('mysql', '26'), '26.10.0.1')
+    assert.equal(resolveVersion('mysql', '26.10'), '26.10.0.1')
+    assert.deepEqual(getSupportedMajorVersions('mysql'), ['9', '8'])
+  })
+
   test('FerretDB 1 / 2 dispatch to right tracks', () => {
     assert.equal(resolveVersion('ferretdb', '1'), '1.24.2')
     assert.equal(resolveVersion('ferretdb', '2'), '2.7.0')

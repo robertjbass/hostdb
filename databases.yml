@@ -466,6 +466,22 @@ databases:
       '8.4': '8.4.11'
       '9.7': '9.7.2'
     versions:
+      26.10.0.1:
+        note: November 2026 Innovation security update, selectable by exact version or the 26 and 26.10 prefixes. The 8 and 9 aliases keep their LTS targets. Oracle provides macOS binaries for Apple Silicon only.
+        platforms:
+          - linux-x64
+          - linux-arm64
+          - darwin-arm64
+          - win32-x64
+        cli_tools:
+          server: mysqld
+          client: mysql
+          utilities:
+            - mysqldump
+            - mysqladmin
+          enhanced:
+            - mycli
+            - usql
       9.7.4.1:
         note: November 2026 LTS security update. Oracle provides macOS binaries for Apple Silicon only.
         platforms:
