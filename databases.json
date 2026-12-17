@@ -992,11 +992,21 @@
         "7": "7.2.15",
         "8": "8.4.5",
         "7.2": "7.2.15",
-        "7.4": "7.4.10"
+        "7.4": "7.4.10",
+        "8.4": "8.4.5"
       },
       "versions": {
         "8.12.2": {
           "note": "Security update for the 8.12 line (RSALv2/SSPLv1/AGPL-3.0, same terms as 8.4). Fixes the December 2026 Redis advisories for the Lua debugger, Sentinel config injection and ACL revocation. Available by exact version; the shared 8 alias keeps selecting 8.4.5."
+        },
+        "8.4.10": {
+          "note": "Security update for the 8.4 line (December 2026 ACL revocation fix). Linux and macOS only; upstream redis-windows has no 8.4.10 package. Available by exact version; the shared 8 and 8.4 aliases keep selecting 8.4.5.",
+          "platforms": [
+            "linux-x64",
+            "linux-arm64",
+            "darwin-x64",
+            "darwin-arm64"
+          ]
         },
         "8.4.5": true,
         "8.4.0": true,
