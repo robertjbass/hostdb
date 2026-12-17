@@ -978,6 +978,38 @@
       }
     },
     "meilisearch": {
+      "1.57.0": {
+        "version": "1.57.0",
+        "releaseTag": "meilisearch-1.57.0",
+        "releasedAt": "2026-12-17T16:12:56Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-darwin-arm64.tar.gz",
+            "sha256": "6724838a1eeccc0ac683fb28934f03344243669105ad11dad33eeec71ca7b13c",
+            "size": 92725272
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-darwin-x64.tar.gz",
+            "sha256": "9443c099bd127a29f6cfe4dcb395bae6d2669376d1943d867d5384082e195dd3",
+            "size": 91723821
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-linux-arm64.tar.gz",
+            "sha256": "6398d25c6b7f6d09caaf5dbf48d6d0754c48fcd773c25b1df90c9164bfe7b14e",
+            "size": 91426996
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-linux-x64.tar.gz",
+            "sha256": "6acc8162e1e23fbd166dac1b88aca10ee2ff184db1b9b1f3873e497ec12a22b3",
+            "size": 92866141
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/meilisearch-1.57.0/meilisearch-1.57.0-win32-x64.zip",
+            "sha256": "57c543b433113072729e8ab0772a7d3bc8b0bfcf72bf0524d029d1fb54a1cb0a",
+            "size": 91366001
+          }
+        }
+      },
       "1.52.0": {
         "version": "1.52.0",
         "releaseTag": "meilisearch-1.52.0",
@@ -1366,6 +1398,33 @@
       }
     },
     "mysql": {
+      "26.10.0.1": {
+        "version": "26.10.0.1",
+        "releaseTag": "mysql-26.10.0.1",
+        "releasedAt": "2026-12-17T16:16:39Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-darwin-arm64.tar.gz",
+            "sha256": "c5d3e6a7bc059815a5b8f9980b0a47d87ab4f51b93b8df5390f82646d799df65",
+            "size": 193642376
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-linux-arm64.tar.gz",
+            "sha256": "17a669e29c4342e236fe8ecf95b40af35d2a00f17a0fe9967bbb502bc2153727",
+            "size": 1265202037
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-linux-x64.tar.gz",
+            "sha256": "39646954a557f9a58ebff772dcdc0e78fd8bdc14046cfee3e615fa8b19d43334",
+            "size": 154013930
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-win32-x64.zip",
+            "sha256": "48d4b0cc279a5826a4b5cff834a9c9b9695beeef4fb4d2f96ec3ca80dd2f3744",
+            "size": 384506005
+          }
+        }
+      },
       "9.7.4.1": {
         "version": "9.7.4.1",
         "releaseTag": "mysql-9.7.4.1",
@@ -2441,6 +2500,65 @@
       }
     },
     "redis": {
+      "8.12.2": {
+        "version": "8.12.2",
+        "releaseTag": "redis-8.12.2",
+        "releasedAt": "2026-12-17T16:47:50Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.12.2/redis-8.12.2-darwin-arm64.tar.gz",
+            "sha256": "ccf9215de51356be81c4fd6f75dccc8980bf663ec35c6414ba6e11dace3f2bc2",
+            "size": 4571230
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/redis-8.12.2/redis-8.12.2-darwin-x64.tar.gz",
+            "sha256": "1d2cdcaaebfc8c3c2a29be92610c6283bdd672da26d52067e5c9368928238553",
+            "size": 4563447
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.12.2/redis-8.12.2-linux-arm64.tar.gz",
+            "sha256": "beffba902bc8740e6942398f37344581a1ca247049132c990f5efbbc39f189d7",
+            "size": 16047706
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/redis-8.12.2/redis-8.12.2-linux-x64.tar.gz",
+            "sha256": "22742a00f282cbcdfaee0ff9a724ca5667c972921184b6f71b0b823f94ce605d",
+            "size": 16294928
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/redis-8.12.2/redis-8.12.2-win32-x64.zip",
+            "sha256": "f8367a0fbf06fa8d3ed8b893a859dcb58a9e5c22be655abdf5f1c717ac65d616",
+            "size": 16070177
+          }
+        }
+      },
+      "8.4.10": {
+        "version": "8.4.10",
+        "releaseTag": "redis-8.4.10",
+        "releasedAt": "2026-12-17T16:45:30Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-darwin-arm64.tar.gz",
+            "sha256": "39631d9615522542e09e51d1cc55e7a866f8f14ca50e18365c6a3795cfaf31e5",
+            "size": 4236050
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-darwin-x64.tar.gz",
+            "sha256": "65032ecc14593618dc2ab513c8586633b3ffcad8dad5035100ec50dd12200c1c",
+            "size": 4163867
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-linux-arm64.tar.gz",
+            "sha256": "94d26db58af9f94c95ae1fe720c87bd20e5938b41578c7b54775131b05527058",
+            "size": 13837351
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/redis-8.4.10/redis-8.4.10-linux-x64.tar.gz",
+            "sha256": "23d0f124bbcafe65d384beaaecd7d6dec8aee231a7f1ac6837efc39dbb6e0406",
+            "size": 13751850
+          }
+        }
+      },
       "8.4.5": {
         "version": "8.4.5",
         "releaseTag": "redis-8.4.5",
@@ -2502,6 +2620,33 @@
             "url": "https://registry.layerbase.host/redis-8.4.0/redis-8.4.0-win32-x64.zip",
             "sha256": "80847d5e55488a74b1bd474978c516ae23bd0de604ec160549536c673ab5762e",
             "size": 12750074
+          }
+        }
+      },
+      "7.4.12": {
+        "version": "7.4.12",
+        "releaseTag": "redis-7.4.12",
+        "releasedAt": "2026-12-17T16:18:20Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-darwin-arm64.tar.gz",
+            "sha256": "a5868d0cbc1f7d8eaef96106b9198f69b1df4b9b10489eaaf2b09024dce8660d",
+            "size": 4042148
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-darwin-x64.tar.gz",
+            "sha256": "9503f91cb37791bc454b34809a743f7a053007f114edde28b18a8bbb53b0c1e6",
+            "size": 3936940
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-linux-arm64.tar.gz",
+            "sha256": "28b412849b65a21b2d332e820c51a3b18562be3efa73cdc8d3f9cd6a9b09f315",
+            "size": 12736855
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-linux-x64.tar.gz",
+            "sha256": "ab80cb9b41d31c915b2d3c1ca7b439c9516888b36da152a414b7a3c10721aa00",
+            "size": 12647272
           }
         }
       },
@@ -2697,6 +2842,38 @@
       }
     },
     "sqlite": {
+      "3.55.0": {
+        "version": "3.55.0",
+        "releaseTag": "sqlite-3.55.0",
+        "releasedAt": "2026-12-17T16:09:59Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/sqlite-3.55.0/sqlite-3.55.0-darwin-arm64.tar.gz",
+            "sha256": "9a8140b313e4bd0d2d1ea2459f3ae46fbdee112dc83890bee7a201276e0db3d5",
+            "size": 2888977
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/sqlite-3.55.0/sqlite-3.55.0-darwin-x64.tar.gz",
+            "sha256": "4825c195cffdb9c3a9480e31552a9f3fca5b56a4fc7089dc73840fe597818a72",
+            "size": 3043619
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/sqlite-3.55.0/sqlite-3.55.0-linux-arm64.tar.gz",
+            "sha256": "f5eb66414016316ec83dc23ec5c4a070704a76655b0b5305b7a2acfe5ebc57ae",
+            "size": 1025216
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/sqlite-3.55.0/sqlite-3.55.0-linux-x64.tar.gz",
+            "sha256": "36ae90880a23f3bef9f3709f792889441952ffd68c362a4ce265c10f7377d66a",
+            "size": 1033255
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/sqlite-3.55.0/sqlite-3.55.0-win32-x64.zip",
+            "sha256": "a5708468a68c88eb2d78ad3c9abc0fb10c996b1b5a88366bd3fd70b8c5aceb00",
+            "size": 4698712
+          }
+        }
+      },
       "3.53.4": {
         "version": "3.53.4",
         "releaseTag": "sqlite-3.53.4",
@@ -3059,6 +3236,38 @@
       }
     },
     "valkey": {
+      "9.2.2": {
+        "version": "9.2.2",
+        "releaseTag": "valkey-9.2.2",
+        "releasedAt": "2026-12-17T16:28:02Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/valkey-9.2.2/valkey-9.2.2-darwin-arm64.tar.gz",
+            "sha256": "64c22b96d6b8722557e4ea6c6c49b61dae915ca927e7aac139fe97bd69bca5d1",
+            "size": 4979495
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.2.2/valkey-9.2.2-darwin-x64.tar.gz",
+            "sha256": "7022b442e71cf5951169797f33f038d9f7389c1d3e6f2465cfee3bdf08ba4f29",
+            "size": 5037329
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/valkey-9.2.2/valkey-9.2.2-linux-arm64.tar.gz",
+            "sha256": "c19665526d6d70f299821fc8679c49b098fda4f9c5166c2b2c79a42519100b91",
+            "size": 15989298
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.2.2/valkey-9.2.2-linux-x64.tar.gz",
+            "sha256": "b2bc4c5251f5a5a4d1c3b94277d5b8d8608c6c2986eb7b19583663ba8c17cbb6",
+            "size": 15987049
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/valkey-9.2.2/valkey-9.2.2-win32-x64.zip",
+            "sha256": "bec1578dcbee51a2e28a9e04ba70c680a1ae567c42138d470e41102e022c7bf9",
+            "size": 24937396
+          }
+        }
+      },
       "9.0.9": {
         "version": "9.0.9",
         "releaseTag": "valkey-9.0.9",
