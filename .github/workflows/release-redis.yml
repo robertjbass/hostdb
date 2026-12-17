@@ -286,14 +286,16 @@ jobs:
           fi
           echo "libhiredis_ssl.a built successfully"
 
-          # Step 2: Build Redis with TLS enabled
+          # Step 2: Build Redis core (src/) with TLS enabled. Since 8.12 the
+          # top-level make also builds the bundled modules, which need cargo,
+          # cmake and python3; src/ alone matches earlier versions' output.
           echo "Building Redis..."
-          make -j$(sysctl -n hw.ncpu) \
+          make -C src -j$(sysctl -n hw.ncpu) \
             BUILD_TLS=yes \
             OPENSSL_PREFIX="$OPENSSL_PREFIX"
 
           # Install (must pass same flags to prevent rebuild without TLS)
-          make PREFIX="$GITHUB_WORKSPACE/install/redis" \
+          make -C src PREFIX="$GITHUB_WORKSPACE/install/redis" \
             BUILD_TLS=yes \
             OPENSSL_PREFIX="$OPENSSL_PREFIX" \
             install
