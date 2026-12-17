@@ -1398,6 +1398,33 @@
       }
     },
     "mysql": {
+      "26.10.0.1": {
+        "version": "26.10.0.1",
+        "releaseTag": "mysql-26.10.0.1",
+        "releasedAt": "2026-12-17T16:16:39Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-darwin-arm64.tar.gz",
+            "sha256": "c5d3e6a7bc059815a5b8f9980b0a47d87ab4f51b93b8df5390f82646d799df65",
+            "size": 193642376
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-linux-arm64.tar.gz",
+            "sha256": "17a669e29c4342e236fe8ecf95b40af35d2a00f17a0fe9967bbb502bc2153727",
+            "size": 1265202037
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-linux-x64.tar.gz",
+            "sha256": "39646954a557f9a58ebff772dcdc0e78fd8bdc14046cfee3e615fa8b19d43334",
+            "size": 154013930
+          },
+          "win32-x64": {
+            "url": "https://registry.layerbase.host/mysql-26.10.0.1/mysql-26.10.0.1-win32-x64.zip",
+            "sha256": "48d4b0cc279a5826a4b5cff834a9c9b9695beeef4fb4d2f96ec3ca80dd2f3744",
+            "size": 384506005
+          }
+        }
+      },
       "9.7.4.1": {
         "version": "9.7.4.1",
         "releaseTag": "mysql-9.7.4.1",
@@ -2534,6 +2561,33 @@
             "url": "https://registry.layerbase.host/redis-8.4.0/redis-8.4.0-win32-x64.zip",
             "sha256": "80847d5e55488a74b1bd474978c516ae23bd0de604ec160549536c673ab5762e",
             "size": 12750074
+          }
+        }
+      },
+      "7.4.12": {
+        "version": "7.4.12",
+        "releaseTag": "redis-7.4.12",
+        "releasedAt": "2026-12-17T16:18:20Z",
+        "platforms": {
+          "darwin-arm64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-darwin-arm64.tar.gz",
+            "sha256": "a5868d0cbc1f7d8eaef96106b9198f69b1df4b9b10489eaaf2b09024dce8660d",
+            "size": 4042148
+          },
+          "darwin-x64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-darwin-x64.tar.gz",
+            "sha256": "9503f91cb37791bc454b34809a743f7a053007f114edde28b18a8bbb53b0c1e6",
+            "size": 3936940
+          },
+          "linux-arm64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-linux-arm64.tar.gz",
+            "sha256": "28b412849b65a21b2d332e820c51a3b18562be3efa73cdc8d3f9cd6a9b09f315",
+            "size": 12736855
+          },
+          "linux-x64": {
+            "url": "https://registry.layerbase.host/redis-7.4.12/redis-7.4.12-linux-x64.tar.gz",
+            "sha256": "ab80cb9b41d31c915b2d3c1ca7b439c9516888b36da152a414b7a3c10721aa00",
+            "size": 12647272
           }
         }
       },
