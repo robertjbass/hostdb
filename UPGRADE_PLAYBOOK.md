@@ -4,6 +4,7 @@
 > ecosystem doc source of truth). **This copy may be outdated.** Read and edit the cloud
 > version; re-stamp this file from it after changes.
 > _Stamped: 2026-07-24 (includes the DuckDB 1.5.5 release-ordering corrections)._
+> Desktop policy only refreshed from the cloud runbook on 2026-12-20. Keep private operational details out of this public copy.
 
 ---
 
@@ -12,8 +13,8 @@
 This documents the full cascade for updating a database engine version across the whole Layerbase stack, end to end:
 
 ```
-hostdb  ->  spindb  ->  layerbase-cloud  ->  layerbase-desktop  ->  layerbase (web app)
-(build)     (resolve)   (universal image)    (bundled pin)          (version picker + dashboard)
+hostdb -> spindb -> layerbase-cloud -> layerbase (web app)
+                 -> layerbase-desktop (independent release)
 ```
 
 Older, narrower references still exist and remain accurate for their slice: cloud `CLAUDE.md` "Bumping SpinDB" and "Engine Version Sync (Critical)"; the archived point-in-time cascade at `layerbase-cloud/plans/completed/2026-05-15-spindb-hostdb-cascade-runbook.md`. The cloud runbook supersedes and unifies them.
@@ -67,7 +68,7 @@ Every hop uses the same branching model: **feature -> dev -> main**, tests green
 | 14 | cloud | **New major.minor only:** add it to `supportedVersions`/`defaultVersion` in `src/config/engine-registry.ts` and keep the three-file sync (Part D). Patch-only: skip. | manual |
 | 15 | cloud | Bump `ARG SPINDB_VERSION` in `images/Dockerfile.base`. Merge feature -> dev (staging image `:staging`) -> main (prod image `:latest`). `build-images.yml` rebuilds the universal image; `deploy.yml` pre-pulls to servers. | manual edit, auto deploy |
 | 16 | cloud | **Roll the fleet:** containers converge lazily (any locked op recreates) or via the daily `cron-image-rollout-sweep` (05:00 UTC). Fire `POST /v1/internal/image-rollout-sweep` from Actions for faster convergence. | auto / manual nudge |
-| 17 | desktop | Bump `spindb` pin in `package.json` + `CHANGELOG.md` (a dep bump is a patch per desktop policy; the `version-check` job blocks a `dev -> main` PR whose version equals main). Merge feature -> dev -> main; `release.yml` ships to end users. | manual edit, auto release |
+| 17 | desktop | Batch routine SpinDB updates into one weekly Desktop release only when a newer compatible version is published. Start the Desktop release immediately for security or critical data-loss fixes. Keep independent Desktop releases and Cloud updates on their own schedules. Review each publish for urgent fixes. Follow `layerbase-desktop/docs/packaging.md` to update the exact pin and lockfile, add one patch bump and changelog entry, and verify all three platforms before Bob merges the release. Continue to step 18 without waiting for Desktop. | manual update, automatic build |
 | 18 | web | `pnpm sync:engines` regenerates `lib/generated/engine-registry.ts` from the cloud API (default `cloud.layerbase.dev`). Commit the regenerated file. Merge feature -> dev -> main. | manual |
 | 19 | sunset (optional) | If this bump retires an older version for **new** creation, run the Version Sunsetting Ceremony (Part B) in the same web + cloud PRs. | manual |
 | 20 | confirm | Run the Playwright staging confirmation (Part E) against `dev.cloud.layerbase.com`. | manual |
@@ -147,7 +148,7 @@ The only currently sunset example is TypeDB (`typedb: ['3.8', '3.11']`, new DBs 
 - hostdb: `pnpm prep --check` clean, every release workflow green, `git diff --exit-code releases.json` drift gate, full unit suite + defaults-sync + api-shape, tarball smoke-install under npm and pnpm.
 - spindb: `pnpm lint && pnpm test:unit && pnpm test:hostdb-sync && pnpm test:cli`. `test:hostdb-sync` catches a stale hostdb pin or a publish-ordering mistake.
 - cloud: `pnpm format && pnpm lint && pnpm test` green + staging deploy/smoke + `dev.cloud.layerbase.dev/health` OK. A failed universal image build produces NO prod deploy.
-- desktop: `validate` (format/type/build) + `version-check` (version bumped vs main).
+- Desktop requires `check` and `version-check` on release PRs. Verify the three-platform bundle jobs for SpinDB pin changes on release PRs and for packaging or bundle test changes at both PR stages.
 - web: `pnpm check` (lint + types), and confirm `check-engine-drift.ts` still passes after the registry regenerate.
 
 **Easy to forget (per-engine, from hostdb):**
@@ -200,7 +201,7 @@ DuckDB 1.5.5 was real upstream (published 2026-07-22). Before this, DuckDB was `
 9-13. spindb: exact-pin the new hostdb, `pnpm test:hostdb-sync`/`unit`/`cli`, bump spindb + CHANGELOG, `pnpm prep`, merge to main, verify `npm view spindb version`.
 14. cloud: this IS a new major.minor line, so add `1.5` to DuckDB's `supportedVersions` in `src/config/engine-registry.ts` (and set `defaultVersion` to `1.5` if it should be the new default); keep the three-file sync.
 15-16. cloud: bump `SPINDB_VERSION` in `Dockerfile.base`, merge feature -> dev -> main, let `build-images.yml`/`deploy.yml` roll, nudge the rollout sweep.
-17. desktop: bump the spindb pin + CHANGELOG, release.
+17. Desktop follows step 17 weekly if an update is available, immediately for security or critical data-loss fixes.
 18. web: `pnpm sync:engines` (regenerates `lib/generated/engine-registry.ts` so DuckDB shows 1.5), commit, ship.
 19. sunset (if 1.4 should be retired for new creation while existing 1.4 DBs keep running): add `duckdb: ['1.4']` to `LEGACY_CREATE_VERSIONS` in **both** cloud `src/config/engines.ts` and web `lib/cloud/types.ts`; keep `1.4` in `supportedVersions`.
 20. confirm: Playwright on `dev.cloud.layerbase.com` (Part E) - new DuckDB DB creates as 1.5.5, picker no longer offers 1.4, an existing 1.4 DB is untouched.

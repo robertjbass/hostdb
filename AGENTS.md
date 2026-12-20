@@ -70,7 +70,7 @@ Captured in the repo (not just personal memory) so they're accessible from any m
 4. Bump `"hostdb": "X.Y.Z"` in `spindb/package.json` (exact pin). Tests, spindb version bump, PR to spindb `dev`; Bob merges the spindb release to `main`, which publishes it.
 5. **Verify** `npm view spindb@<new version> version` prints that exact version before touching cloud or desktop: the image installs spindb, not hostdb.
 6. Bump `SPINDB_VERSION` in `layerbase-cloud/images/Dockerfile.base` to that verified spindb version. Image build + deploy fires.
-7. Bump `"spindb": "X.Y.Z"` in `layerbase-desktop/package.json` to the same version. Next desktop release ships it.
+7. Batch routine SpinDB updates into one weekly Desktop release only when a newer compatible version is published. Start the Desktop release immediately for security or critical data-loss fixes. Keep independent Desktop releases and Cloud updates on their own schedules. See step 17 in `UPGRADE_PLAYBOOK.md`.
 
 If you bump step 6 before step 5 completes, `npm install -g spindb@X.Y.Z` in the Dockerfile fails - the image build goes red.
 
