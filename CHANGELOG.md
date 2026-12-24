@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.52.3] - 2026-12-24
+
+### Fixed
+
+- The Linux x64 and ARM64 archives of PostgreSQL 18.6, the default for `18`, are rebuilt with libxml2 and libxslt inside, like the versions in 0.52.2. This release carries the new checksums.
+
 ## [0.52.2] - 2026-12-24
 
 ### Fixed
