@@ -527,7 +527,8 @@ ship them under other library names. A security fix in one of them therefore
 needs a rebuild. The system provides OpenSSL 3, zlib, liblzma, readline 8 and
 libuuid. Distributions that moved to OpenSSL 4 need their OpenSSL 3 package:
 `openssl-3` on Arch, `openssl3-libs` on Fedora. `smoke-distros.sh` starts each
-linux-x64 build on Arch, Fedora, Debian and Ubuntu.
+Linux build made from source on Fedora, Debian and Ubuntu, and on Arch for
+linux-x64.
 
 ### macOS (Native)
 
