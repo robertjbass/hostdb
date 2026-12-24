@@ -9,7 +9,7 @@ Valkey is a Linux Foundation-backed fork of Redis with BSD-3-Clause license, mak
 | Platform | Source | Notes |
 |----------|--------|-------|
 | `linux-x64` | Source build | Docker on ubuntu-latest |
-| `linux-arm64` | Source build | Docker with QEMU emulation |
+| `linux-arm64` | Source build | Docker on an ARM runner |
 | `darwin-x64` | Source build | Native on macos-15-intel |
 | `darwin-arm64` | Source build | Native on macos-14 |
 | `win32-x64` | Source build | Cygwin on windows-latest |
@@ -24,7 +24,7 @@ Valkey is a Linux Foundation-backed fork of Redis with BSD-3-Clause license, mak
 # Build for linux-x64
 ./builds/valkey/build-local.sh --version 9.0.1
 
-# Build for linux-arm64 (requires QEMU)
+# Build for linux-arm64 (slow without an ARM host)
 ./builds/valkey/build-local.sh --version 9.0.1 --platform linux-arm64
 ```
 

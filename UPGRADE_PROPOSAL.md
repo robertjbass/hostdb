@@ -224,7 +224,7 @@ After deprecations are live, no other action is needed — deprecated binaries r
 **Recommendation: no — but finish the hostdb-as-data-package idea.**
 
 The two repos do completely different things on completely different cadences:
-- **hostdb** is a build pipeline. Its CI is heavy (Docker builds, QEMU emulation for ARM64, native macOS runners, EDB Windows downloads, R2 uploads, Cloudflare cache purges). A single PostgreSQL build run can take 30-60 minutes. The workload fires only when versions update (~monthly).
+- **hostdb** is a build pipeline. Its CI is heavy (Docker builds, native ARM64 runners, native macOS runners, EDB Windows downloads, R2 uploads, Cloudflare cache purges). A single PostgreSQL build run can take 30-60 minutes. The workload fires only when versions update (~monthly).
 - **spindb** is a runtime CLI. Its CI is lightweight (`tsc --noEmit`, unit tests, fast integration). It's released continuously (24+ versions this year alone).
 
 Merging means every spindb commit drags hostdb's 21 release workflows along, or you'd be filtering paths in workflows — at which point you've recreated the two-repo split with worse ergonomics.

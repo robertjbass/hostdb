@@ -153,12 +153,21 @@ COPY --from=builder /opt/postgresql /opt/postgresql
 
 WORKDIR /opt/postgresql
 
-# Keep the SONAME links and the matching ICU data from the target image.
+# Libraries whose SONAME differs between distributions: keep the links and the
+# files from this image. libxslt comes along because a system libxslt can load a
+# different libxml2 into the same process. OpenSSL, zlib, liblzma, readline and
+# libuuid keep one SONAME everywhere, so they stay with the system.
 RUN set -eu; \
-    for lib in libicui18n libicuuc libicudata; do \
-        cp -a /usr/lib/*-linux-gnu/"$lib".so.70* lib/; \
+    for lib in libicui18n.so.70 libicuuc.so.70 libicudata.so.70 \
+        libxml2.so.2 libxslt.so.1; do \
+        for dir in /usr/lib/*-linux-gnu /lib/*-linux-gnu; do \
+            if [ -e "$dir/$lib" ]; then cp -a "$dir/$lib"* lib/; break; fi; \
+        done; \
+        test -e "lib/$lib"; \
     done; \
-    install -Dm644 /usr/share/doc/libicu70/copyright licenses/icu/copyright
+    for entry in icu:libicu70 libxml2:libxml2 libxslt:libxslt1.1; do \
+        install -Dm644 "/usr/share/doc/${entry#*:}/copyright" "licenses/${entry%%:*}/copyright"; \
+    done
 
 # Fix RPATH on all ELF binaries to use $ORIGIN-relative paths
 # This ensures binaries find their bundled libraries regardless of install location
@@ -173,12 +182,16 @@ RUN find /opt/postgresql/bin -type f -executable | while read bin; do \
         fi; \
     done
 
-# A system ICU in the packager would otherwise hide missing links in lib/.
+# The system copies in the packager would otherwise hide missing links in lib/.
 RUN set -eu; \
-    resolved="$(ldd bin/postgres)"; \
-    for lib in libicui18n libicuuc libicudata; do \
-        path="$(echo "$resolved" | awk -v name="$lib.so.70" '$1 == name {print $3}')"; \
-        test "$(realpath -e "$path")" = "$(realpath -e "lib/$lib.so.70")"; \
+    resolved="$(ldd bin/postgres lib/pgxml.so)"; \
+    for lib in libicui18n.so.70 libicuuc.so.70 libicudata.so.70 \
+        libxml2.so.2 libxslt.so.1; do \
+        paths="$(echo "$resolved" | awk -v name="$lib" '$1 == name {print $3}' | sort -u)"; \
+        test -n "$paths"; \
+        for path in $paths; do \
+            test "$(realpath -e "$path")" = "$(realpath -e "lib/$lib")"; \
+        done; \
     done
 
 # Map Docker TARGETARCH to hostdb platform naming
