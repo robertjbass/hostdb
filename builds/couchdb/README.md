@@ -7,7 +7,7 @@ Apache CouchDB binaries for all 5 platforms.
 | Platform | Source | Notes |
 |----------|--------|-------|
 | `linux-x64` | Docker build | Apache apt package `couchdb=<version>~jammy`, unpacked on `ubuntu:22.04` |
-| `linux-arm64` | Docker build | Apache apt package `couchdb=<version>~jammy`, unpacked on `ubuntu:22.04` (QEMU) |
+| `linux-arm64` | Docker build | Apache apt package `couchdb=<version>~jammy`, unpacked on `ubuntu:22.04` |
 | `darwin-x64` | Neighbourhoodie | Official macOS x86_64 binary |
 | `darwin-arm64` | Neighbourhoodie | Official macOS Apple Silicon binary |
 | `win32-x64` | Neighbourhoodie | MSI installer, extracted for portable use |
@@ -74,7 +74,7 @@ pnpm download:couchdb -- --all-platforms --build-fallback
 | `darwin-arm64` | Download + repackage | 1-2 minutes |
 | `win32-x64` | MSI extract | 2-3 minutes |
 | `linux-x64` | Package download + unpack | 2-3 minutes |
-| `linux-arm64` | Package download + unpack (QEMU) | 5-10 minutes |
+| `linux-arm64` | Package download + unpack | 5-10 minutes |
 
 ## Archive Structure
 

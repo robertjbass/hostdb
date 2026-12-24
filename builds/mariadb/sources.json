@@ -401,7 +401,7 @@
     "official": "Linux x64 and Windows x64 binaries from archive.mariadb.org",
     "mariadb4j": "darwin-arm64 11.4.5 available from MariaDB4j Maven Central (JAR contains MariaDB binaries)",
     "build-required": "No official binary available - built from source via GitHub Actions",
-    "linux-arm64": "Built from source via Docker (QEMU emulation on ubuntu-latest)",
+    "linux-arm64": "Built from source via Docker (ubuntu-24.04-arm)",
     "darwin-x64": "Built from source natively on macos-13 (Intel) runner",
     "darwin-arm64": "Built from source natively on macos-14 (Apple Silicon) runner, or downloaded from MariaDB4j for 11.4.5",
     "win32-x64": "Official binary from archive.mariadb.org",

@@ -11,7 +11,7 @@ until the RC stage, so `win32-x64` is intentionally omitted for betas.
 | Platform | Method | Runner | Build Time |
 |----------|--------|--------|------------|
 | linux-x64 | Docker source build | ubuntu-latest | ~15-25 min |
-| linux-arm64 | Docker source build (QEMU) | ubuntu-latest | ~45-90 min |
+| linux-arm64 | Docker source build | ubuntu-24.04-arm | ~45-90 min |
 | darwin-x64 | Native source build | macos-15-intel | ~20-40 min |
 | darwin-arm64 | Native source build | macos-14 | ~15-30 min |
 | win32-x64 | Official EDB binary | ubuntu-latest | ~2-5 min |
@@ -71,10 +71,7 @@ scheduler lifecycle. pg_net is a separate feasibility effort and is not included
 
 Scope is linux-x64 only:
 
-- **linux-arm64** builds 18.6.0 and 19.0.0-beta.3 from the same Dockerfile, so
-  turning it on is a one-line scope change, but the smoke gate is timing-based
-  (scheduled ticks, a 125 second stopped interval) and would run under QEMU
-  emulation on the amd64 runner, and the 15/16/17 arm64 archives are Percona
+- **linux-arm64** builds 18.6.0 and 19.0.0-beta.3 from the same Dockerfile, but the smoke gate reads the linux-x64 archive, and the 15/16/17 arm64 archives are Percona
   repacks that cannot carry it. Nothing that runs on arm64 needs it yet.
 - **darwin** is built inline in the workflow and needs its own recipe:
   `PG_LDFLAGS="-undefined dynamic_lookup"` (see the documentdb build) plus the
@@ -390,7 +387,7 @@ pnpm edb:fileids -- --update  # Update sources.json with latest IDs
 # Local Docker build for Linux
 ./builds/postgresql/build-local.sh --version 17.7 --platform linux-x64
 
-# Build linux-arm64 (requires QEMU or ARM host)
+# Build linux-arm64 (slow without an ARM host)
 ./builds/postgresql/build-local.sh --version 17.7 --platform linux-arm64
 
 # Build without Docker cache
@@ -435,7 +432,7 @@ Stable versions ship all 5 platforms; the PG19 beta ships 4 (no `win32-x64`).
 | Platform | 19.0.0-beta.1 | 18.4 | 17.10 | 16.14 | 15.18 | Method |
 |----------|---------------|------|-------|-------|-------|--------|
 | linux-x64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build |
-| linux-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build (QEMU) |
+| linux-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build |
 | darwin-x64 | ✅ | ✅ | ✅ | ✅ | ✅ | Native macOS build |
 | darwin-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Native macOS build |
 | win32-x64 | ❌ | ✅ | ✅ | ✅ | ✅ | Official EDB binary (betas start at RC) |
@@ -475,7 +472,7 @@ reverts an already-published version with nothing to catch it.
 | Platform | Runner | Build Type |
 |----------|--------|------------|
 | linux-x64 | ubuntu-latest | Docker source build |
-| linux-arm64 | ubuntu-latest | Docker source build (QEMU) |
+| linux-arm64 | ubuntu-24.04-arm | Docker source build |
 | darwin-x64 | macos-15-intel | Native source build |
 | darwin-arm64 | macos-14 | Native source build |
 | win32-x64 | ubuntu-latest | Download EDB binary |

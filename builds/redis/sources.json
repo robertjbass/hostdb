@@ -210,7 +210,7 @@
     "redis-windows": "Windows binaries from https://github.com/redis-windows/redis-windows (unofficial but well-maintained)",
     "build-required": "No official binary available - built from source via GitHub Actions",
     "linux-x64": "Built from source via Docker on ubuntu-latest",
-    "linux-arm64": "Built from source via Docker (QEMU emulation on ubuntu-latest)",
+    "linux-arm64": "Built from source via Docker (ubuntu-24.04-arm)",
     "darwin-x64": "Built from source natively on macos-15-intel runner",
     "darwin-arm64": "Built from source natively on macos-14 (Apple Silicon) runner",
     "win32-x64": "Downloaded from redis-windows GitHub releases"

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.52.1] - 2026-12-24
+
+### Changed
+
+- The linux-arm64 builds of CouchDB, MariaDB, PostgreSQL, PostgreSQL with DocumentDB, Redis, SQLite and Valkey now run on native ARM runners instead of under QEMU emulation. No version, default or published archive changes.
+
 ## [0.52.0] - 2026-12-17
 
 ### Security
