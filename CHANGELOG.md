@@ -4,7 +4,8 @@
 
 ### Changed
 
-- The linux-arm64 builds of CouchDB, MariaDB, PostgreSQL, PostgreSQL with DocumentDB, Redis, SQLite and Valkey now run on native ARM runners instead of under QEMU emulation. No version, default or published archive changes.
+- The linux-arm64 builds of CouchDB, MariaDB, PostgreSQL, PostgreSQL with DocumentDB, Redis, SQLite and Valkey now run on native ARM runners instead of under QEMU emulation. No version or default changes.
+- Linux PostgreSQL source builds now bundle libxml2 and libxslt, so PostgreSQL can start on distributions that no longer ship `libxml2.so.2`. The published archives are rebuilt after this release. OpenSSL 3 still comes from the system.
 
 ## [0.52.0] - 2026-12-17
 

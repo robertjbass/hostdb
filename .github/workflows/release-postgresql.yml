@@ -481,6 +481,59 @@ jobs:
             --mount "type=bind,src=$PWD/builds/postgresql/smoke-postgis.sh,dst=/smoke-postgis.sh,readonly" \
             postgis-smoke bash -c 'bash /postgis.sh verify /relocated/postgresql && exec bash /smoke-postgis.sh /relocated/postgresql'
 
+      # The packager image has every library installed, so only other
+      # distributions show one the archive fails to bundle. Images are stock.
+      - name: Start the archive on other distributions
+        if: matrix.build_type == 'docker' && steps.check-download.outputs.has_url != 'true'
+        timeout-minutes: 30
+        env:
+          PG_VERSION: ${{ github.event.inputs.version }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          FIXTURE_ROOT=$(mktemp -d)
+          trap 'rm -rf "$FIXTURE_ROOT"' EXIT
+          tar -xzf "dist/postgresql-${PG_VERSION}-${PLATFORM}.tar.gz" -C "$FIXTURE_ROOT"
+          chmod -R a+rX "$FIXTURE_ROOT"
+          case "$PLATFORM" in
+            linux-arm64) DOCKER_PLATFORM=linux/arm64 ;;
+            *) DOCKER_PLATFORM=linux/amd64 ;;
+          esac
+          start_on() {
+            docker run --rm --platform "$DOCKER_PLATFORM" --network none --user 65534:65534 --tmpfs /tmp:rw,exec,size=512m \
+              --mount "type=bind,src=$FIXTURE_ROOT/postgresql,dst=/relocated/postgresql,readonly" \
+              --mount "type=bind,src=$PWD/builds/postgresql/smoke-distros.sh,dst=/smoke.sh,readonly" \
+              "$1" bash /smoke.sh /relocated/postgresql
+          }
+          # Image, then the one command that adds the libraries the archive
+          # leaves to the system (builds/postgresql/README.md).
+          TARGETS=(
+            "fedora:latest|dnf install -y openssl3-libs"
+            "debian:13|apt-get update && apt-get install -y libreadline8t64"
+            "ubuntu:24.04|apt-get update && apt-get install -y libreadline8t64"
+          )
+          # Arch publishes no official arm64 image.
+          if [ "$PLATFORM" = linux-x64 ]; then
+            TARGETS+=("archlinux:latest|pacman -Syu --noconfirm openssl-3")
+          fi
+          SUMMARY=""
+          FAILED=""
+          for target in "${TARGETS[@]}"; do
+            image="${target%%|*}"
+            echo "::group::$image as shipped (information only)"
+            if start_on "$image"; then stock=starts; else stock="does not start"; fi
+            echo "::endgroup::"
+            echo "::group::$image with system packages"
+            printf 'FROM %s\nRUN %s\n' "$image" "${target#*|}" | docker build -q --platform "$DOCKER_PLATFORM" -t distro-smoke -
+            if start_on distro-smoke; then ready=passes; else ready=FAILS; FAILED="$FAILED $image"; fi
+            echo "::endgroup::"
+            SUMMARY+="RESULT $image: as shipped $stock; with system packages $ready"$'\n'
+          done
+          printf '%s' "$SUMMARY"
+          if [ -n "$FAILED" ]; then
+            echo "::error::PostgreSQL $PG_VERSION failed on:$FAILED"
+            exit 1
+          fi
+
       # For Windows: download official EDB binary
       - name: Download for Windows (official EDB binary)
         if: matrix.build_type == 'download'

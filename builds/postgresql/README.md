@@ -11,7 +11,7 @@ until the RC stage, so `win32-x64` is intentionally omitted for betas.
 | Platform | Method | Runner | Build Time |
 |----------|--------|--------|------------|
 | linux-x64 | Docker source build | ubuntu-latest | ~15-25 min |
-| linux-arm64 | Docker source build | ubuntu-24.04-arm | ~45-90 min |
+| linux-arm64 | Docker source build | ubuntu-24.04-arm | ~5 min |
 | darwin-x64 | Native source build | macos-15-intel | ~20-40 min |
 | darwin-arm64 | Native source build | macos-14 | ~15-30 min |
 | win32-x64 | Official EDB binary | ubuntu-latest | ~2-5 min |
@@ -518,6 +518,14 @@ The Dockerfile installs these dependencies on Ubuntu 22.04:
 The packaging stage additionally installs `libuuid1`, the runtime library
 `uuid-ossp.so` links against. It is present in the `ubuntu:24.04` runtime image
 too, so no consumer change is needed.
+
+The archive bundles ICU 70, libxml2 and libxslt, because other distributions
+ship them under other library names. A security fix in one of them therefore
+needs a rebuild. The system provides OpenSSL 3, zlib, liblzma, readline 8 and
+libuuid. Distributions that moved to OpenSSL 4 need their OpenSSL 3 package:
+`openssl-3` on Arch, `openssl3-libs` on Fedora. `smoke-distros.sh` starts each
+Linux build made from source on Fedora, Debian and Ubuntu, and on Arch for
+linux-x64.
 
 ### macOS (Native)
 
