@@ -11,7 +11,7 @@ until the RC stage, so `win32-x64` is intentionally omitted for betas.
 | Platform | Method | Runner | Build Time |
 |----------|--------|--------|------------|
 | linux-x64 | Docker source build | ubuntu-latest | ~15-25 min |
-| linux-arm64 | Docker source build (QEMU) | ubuntu-latest | ~45-90 min |
+| linux-arm64 | Docker source build | ubuntu-24.04-arm | ~10 min |
 | darwin-x64 | Native source build | macos-15-intel | ~20-40 min |
 | darwin-arm64 | Native source build | macos-14 | ~15-30 min |
 | win32-x64 | Official EDB binary | ubuntu-latest | ~2-5 min |
@@ -435,7 +435,7 @@ Stable versions ship all 5 platforms; the PG19 beta ships 4 (no `win32-x64`).
 | Platform | 19.0.0-beta.1 | 18.4 | 17.10 | 16.14 | 15.18 | Method |
 |----------|---------------|------|-------|-------|-------|--------|
 | linux-x64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build |
-| linux-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build (QEMU) |
+| linux-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Docker source build |
 | darwin-x64 | ✅ | ✅ | ✅ | ✅ | ✅ | Native macOS build |
 | darwin-arm64 | ✅ | ✅ | ✅ | ✅ | ✅ | Native macOS build |
 | win32-x64 | ❌ | ✅ | ✅ | ✅ | ✅ | Official EDB binary (betas start at RC) |
@@ -475,7 +475,7 @@ reverts an already-published version with nothing to catch it.
 | Platform | Runner | Build Type |
 |----------|--------|------------|
 | linux-x64 | ubuntu-latest | Docker source build |
-| linux-arm64 | ubuntu-latest | Docker source build (QEMU) |
+| linux-arm64 | ubuntu-24.04-arm | Docker source build |
 | darwin-x64 | macos-15-intel | Native source build |
 | darwin-arm64 | macos-14 | Native source build |
 | win32-x64 | ubuntu-latest | Download EDB binary |

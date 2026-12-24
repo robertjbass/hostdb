@@ -150,7 +150,7 @@ jobs:
           # Full platform -> runner/build_type mapping
           FULL_MATRIX='[
             {"platform": "linux-x64", "runner": "ubuntu-latest", "build_type": "docker"},
-            {"platform": "linux-arm64", "runner": "ubuntu-latest", "build_type": "docker"},
+            {"platform": "linux-arm64", "runner": "ubuntu-24.04-arm", "build_type": "docker"},
             {"platform": "darwin-x64", "runner": "macos-15-intel", "build_type": "native"},
             {"platform": "darwin-arm64", "runner": "macos-15", "build_type": "native"},
             {"platform": "win32-x64", "runner": "ubuntu-latest", "build_type": "download"}
@@ -213,11 +213,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      # Set up QEMU for cross-platform Docker builds (required for linux-arm64 on x64 runners)
-      - name: Set up QEMU
-        if: matrix.build_type == 'docker'
-        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
         if: matrix.build_type == 'docker'
@@ -1217,7 +1212,7 @@ jobs:
           | Platform | Source |
           |----------|--------|
           | `linux-x64` | Built from source (Docker) |
-          | `linux-arm64` | Built from source (Docker/QEMU) |
+          | `linux-arm64` | Built from source (Docker) |
           | `darwin-x64` | Built from source (native macOS) |
           | `darwin-arm64` | Built from source (native macOS) |
           | `win32-x64` | Official EDB binary |
