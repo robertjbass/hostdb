@@ -2,6 +2,8 @@
 
 Download and repackage SurrealDB binaries for distribution via GitHub Releases.
 
+**Frozen:** no new SurrealDB versions are planned. Published versions stay available, and the release workflow can still be started by hand.
+
 ## Supported Versions
 
 - 2.3.2
