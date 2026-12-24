@@ -1,0 +1,67 @@
+name: Temporary native ARM build test
+on:
+  push:
+    branches: [chore/native-arm-builds]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { engine: couchdb, version: 3.5.2, bin: 'bin/couchdb' }
+          - { engine: mariadb, version: 13.1.2, bin: 'bin/mariadbd' }
+          - { engine: postgresql-documentdb, version: 17-0.107.0, bin: 'bin/postgres' }
+          - { engine: redis, version: 8.12.2, bin: 'bin/redis-server' }
+          - { engine: sqlite, version: 3.55.0, bin: 'bin/sqlite3' }
+          - { engine: valkey, version: 9.2.2, bin: 'bin/valkey-server' }
+    env:
+      ENGINE: ${{ matrix.engine }}
+      VERSION: ${{ matrix.version }}
+      BIN: ${{ matrix.bin }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '24', cache: 'pnpm' }
+      - run: pnpm install --frozen-lockfile
+      - uses: docker/setup-buildx-action@v4
+      - name: Build
+        run: |
+          mkdir -p dist
+          case "$ENGINE" in
+            couchdb)
+              docker buildx build --platform linux/arm64 --build-arg VERSION="$VERSION" \
+                --output "type=local,dest=./temp-extract" --file builds/couchdb/Dockerfile .
+              tar -czf "dist/couchdb-$VERSION-linux-arm64.tar.gz" -C temp-extract couchdb ;;
+            sqlite)
+              docker buildx build --platform linux/arm64 --build-arg VERSION="$VERSION" --load -t sqlite-builder builds/sqlite/
+              docker run --rm --platform linux/arm64 -v "$PWD/dist:/dist" sqlite-builder ;;
+            postgresql-documentdb)
+              pnpm download:postgresql-documentdb -- --version "$VERSION" --platform linux-arm64 --output ./dist ;;
+            *)
+              pnpm "download:$ENGINE" -- --version "$VERSION" --platform linux-arm64 --build-fallback --output ./dist ;;
+          esac
+          ls -la dist
+      - name: Compare with the published archive
+        run: |
+          getconf PAGESIZE
+          F="$ENGINE-$VERSION-linux-arm64.tar.gz"
+          mkdir new old
+          tar -xzf "dist/$F" -C new --strip-components=1
+          curl -fsSL -o old.tgz "https://registry.layerbase.host/$ENGINE-$VERSION/$F"
+          tar -xzf old.tgz -C old --strip-components=1
+          echo "SIZE new $(stat -c%s "dist/$F") published $(stat -c%s old.tgz)"
+          echo "FILES only on one side (< published, > new):"
+          diff <(cd old && find . -type f | sort) <(cd new && find . -type f | sort) | grep '^[<>]' | head -40 || true
+          elfs() { (cd "$1" && find . -type f -exec file {} + | grep -E 'ELF' | cut -d: -f1 | sort); }
+          echo "ELF count: published $(elfs old | wc -l) new $(elfs new | wc -l)"
+          (cd new && find . -type f -exec file {} + | grep ELF | grep -v aarch64) && { echo "::error::not ARM"; exit 1; } || echo "all ARM"
+          needs() { (cd "$1" && elfs . | while read -r f; do objdump -p "$f" 2>/dev/null | awk -v f="$f" '/NEEDED/{print f, $2}'; done | sort); }
+          glibc() { (cd "$1" && elfs . | xargs -r objdump -T 2>/dev/null | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1); }
+          echo "LIBRARY changes:"; diff <(needs old) <(needs new) | grep '^[<>]' | head -30 || echo none
+          echo "GLIBC published $(glibc old) new $(glibc new)"
+          docker run --rm -v "$PWD/new:/x:ro" ubuntu:22.04 bash -c 'ls /x/bin | head -5; case "$0" in bin/couchdb) find /x -name beam.smp -exec ldd {} + | grep "not found" || true;; *) /x/$0 --version;; esac' "$BIN" 2>&1 | tail -8 || true
