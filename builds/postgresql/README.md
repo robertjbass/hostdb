@@ -522,6 +522,12 @@ The packaging stage additionally installs `libuuid1`, the runtime library
 `uuid-ossp.so` links against. It is present in the `ubuntu:24.04` runtime image
 too, so no consumer change is needed.
 
+The archive bundles ICU 70, libxml2 and libxslt, because other distributions
+ship them under other library names. A security fix in one of them therefore
+needs a rebuild. The system provides OpenSSL 3, zlib, liblzma, readline 8 and
+libuuid. `smoke-distros.sh` starts each linux-x64 build on stock Arch, Fedora,
+Debian and Ubuntu images.
+
 ### macOS (Native)
 
 GitHub Actions installs via Homebrew:

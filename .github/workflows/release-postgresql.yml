@@ -486,6 +486,32 @@ jobs:
             --mount "type=bind,src=$PWD/builds/postgresql/smoke-postgis.sh,dst=/smoke-postgis.sh,readonly" \
             postgis-smoke bash -c 'bash /postgis.sh verify /relocated/postgresql && exec bash /smoke-postgis.sh /relocated/postgresql'
 
+      # The packager image has every library installed, so only other
+      # distributions show one the archive fails to bundle. Images are stock.
+      - name: Start the archive on other distributions
+        if: matrix.platform == 'linux-x64' && steps.check-download.outputs.has_url != 'true'
+        timeout-minutes: 10
+        env:
+          PG_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          FIXTURE_ROOT=$(mktemp -d)
+          trap 'rm -rf "$FIXTURE_ROOT"' EXIT
+          tar -xzf "dist/postgresql-${PG_VERSION}-linux-x64.tar.gz" -C "$FIXTURE_ROOT"
+          chmod -R a+rX "$FIXTURE_ROOT"
+          FAILED=""
+          for image in archlinux:latest fedora:latest debian:13 ubuntu:24.04; do
+            echo "::group::$image"
+            docker run --rm --network none --user 65534:65534 --tmpfs /tmp:rw,exec,size=512m \
+              --mount "type=bind,src=$FIXTURE_ROOT/postgresql,dst=/relocated/postgresql,readonly" \
+              --mount "type=bind,src=$PWD/builds/postgresql/smoke-distros.sh,dst=/smoke.sh,readonly" \
+              "$image" bash /smoke.sh /relocated/postgresql || FAILED="$FAILED $image"
+            echo "::endgroup::"
+          done
+          if [ -n "$FAILED" ]; then
+            echo "::error::PostgreSQL $PG_VERSION did not start on:$FAILED"
+            exit 1
+          fi
+
       # For Windows: download official EDB binary
       - name: Download for Windows (official EDB binary)
         if: matrix.build_type == 'download'
