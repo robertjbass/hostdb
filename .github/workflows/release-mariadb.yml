@@ -139,8 +139,11 @@ jobs:
           else
             # Single platform - determine runner and build type
             case "$PLATFORMS" in
-              linux-x64|linux-arm64)
+              linux-x64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-latest\", \"build_type\": \"docker\"}]"
+                ;;
+              linux-arm64)
+                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-24.04-arm\", \"build_type\": \"docker\"}]"
                 ;;
               darwin-x64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"macos-15-intel\", \"build_type\": \"native\"}]"
