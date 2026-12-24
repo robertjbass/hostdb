@@ -8,6 +8,8 @@ This proposal supersedes the March 11 audit in `UPGRADE_VERSIONS.md`. Six engine
 - `UPGRADE_PLAYBOOK.md` — long-term operator reference (reminders + technical deep-dive)
 - `SIMPLIFICATION_IDEAS.md` — recommendations to reduce upgrade overhead in future cycles
 
+**Update 2026-12-24:** CockroachDB and SurrealDB versions are frozen, so skip every step below that upgrades them. See [Frozen engines](UPGRADE_VERSIONS.md#frozen-engines).
+
 ---
 
 ## 1. How a version bump actually flows through the stack
