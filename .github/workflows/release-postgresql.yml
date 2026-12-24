@@ -498,17 +498,36 @@ jobs:
           trap 'rm -rf "$FIXTURE_ROOT"' EXIT
           tar -xzf "dist/postgresql-${PG_VERSION}-linux-x64.tar.gz" -C "$FIXTURE_ROOT"
           chmod -R a+rX "$FIXTURE_ROOT"
-          FAILED=""
-          for image in archlinux:latest fedora:latest debian:13 ubuntu:24.04; do
-            echo "::group::$image"
+          start_on() {
             docker run --rm --network none --user 65534:65534 --tmpfs /tmp:rw,exec,size=512m \
               --mount "type=bind,src=$FIXTURE_ROOT/postgresql,dst=/relocated/postgresql,readonly" \
               --mount "type=bind,src=$PWD/builds/postgresql/smoke-distros.sh,dst=/smoke.sh,readonly" \
-              "$image" bash /smoke.sh /relocated/postgresql || FAILED="$FAILED $image"
+              "$1" bash /smoke.sh /relocated/postgresql
+          }
+          # Image, then the one command that adds the libraries the archive
+          # leaves to the system (builds/postgresql/README.md).
+          TARGETS=(
+            "archlinux:latest|pacman -Syu --noconfirm openssl-3"
+            "fedora:latest|dnf install -y openssl3-libs"
+            "debian:13|apt-get update && apt-get install -y libreadline8t64"
+            "ubuntu:24.04|apt-get update && apt-get install -y libreadline8t64"
+          )
+          SUMMARY=""
+          FAILED=""
+          for target in "${TARGETS[@]}"; do
+            image="${target%%|*}"
+            echo "::group::$image as shipped (information only)"
+            if start_on "$image"; then stock=starts; else stock="does not start"; fi
             echo "::endgroup::"
+            echo "::group::$image with system packages"
+            printf 'FROM %s\nRUN %s\n' "$image" "${target#*|}" | docker build -q -t distro-smoke -
+            if start_on distro-smoke; then ready=passes; else ready=FAILS; FAILED="$FAILED $image"; fi
+            echo "::endgroup::"
+            SUMMARY+="RESULT $image: as shipped $stock; with system packages $ready"$'\n'
           done
+          printf '%s' "$SUMMARY"
           if [ -n "$FAILED" ]; then
-            echo "::error::PostgreSQL $PG_VERSION did not start on:$FAILED"
+            echo "::error::PostgreSQL $PG_VERSION failed on:$FAILED"
             exit 1
           fi
 
