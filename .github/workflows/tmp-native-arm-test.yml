@@ -1,0 +1,13 @@
+name: Temporary Arch install test
+on:
+  push:
+    branches: [chore/native-arm-builds]
+permissions:
+  contents: read
+jobs:
+  arch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker run --rm -v "$PWD/.github/arch.sh:/a.sh:ro" archlinux:latest bash /a.sh
