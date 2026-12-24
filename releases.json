@@ -1951,13 +1951,13 @@
           },
           "linux-arm64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-linux-arm64.tar.gz",
-            "sha256": "feb4c1e320a7af0f70ec09a10cf28821b065f98533b243601b4c98ef77c1ea5f",
-            "size": 26388199
+            "sha256": "bb0b6825fceee6ff073e34ea369de60b7cbfef12293364d6e46897452ec05369",
+            "size": 27329600
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-linux-x64.tar.gz",
-            "sha256": "2f1f1c6f7c72107187f4078415f56732f81d0c355603752adb36fc22a61335bf",
-            "size": 39854648
+            "sha256": "00a1ff813bddbffa2b14fb52edf3628aceeb657be4ab57902f33210dd428ba4a",
+            "size": 40840237
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-win32-x64.zip",
@@ -1983,13 +1983,13 @@
           },
           "linux-arm64": {
             "url": "https://registry.layerbase.host/postgresql-18.7.0/postgresql-18.7.0-linux-arm64.tar.gz",
-            "sha256": "e435e518a4de971e15fe9eb301b51483470826eb353f9732edeff800a8ea0bab",
-            "size": 26016894
+            "sha256": "3a5b6dd51a31e8b262e2e71e473a54c3f5888e7677175c3de6cf388b600e2d68",
+            "size": 26967474
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-18.7.0/postgresql-18.7.0-linux-x64.tar.gz",
-            "sha256": "b797f1d0ea23c31b466447560a6dfa3647dd14403028e08ed15705511ccbe9ed",
-            "size": 37905901
+            "sha256": "95ad322a545111caf713ee2b1f0c8b3232d51fb3197a1e4f00ecdb68b24e36b2",
+            "size": 38887474
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-18.7.0/postgresql-18.7.0-win32-x64.zip",
@@ -2130,8 +2130,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-17.11.0/postgresql-17.11.0-linux-x64.tar.gz",
-            "sha256": "aab8602c81bdd83b609dc6c6be090fb8d8c1dc311f5e5c4883d08ab5749ce5b9",
-            "size": 25817387
+            "sha256": "aef69a8d0c1b725ff8c557d2bf4a96ce0c127e2d97d45e24ea670928621d8a64",
+            "size": 26799354
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-17.11.0/postgresql-17.11.0-win32-x64.zip",
@@ -2226,8 +2226,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-16.15.0/postgresql-16.15.0-linux-x64.tar.gz",
-            "sha256": "16df5b0773c5c559e89ea347d9c207603404b53563e1d5bf56bbefbe4ceaa687",
-            "size": 11172195
+            "sha256": "6dd25e36c3adb15d990e037aae098096d0813d680a421c5527cf4b2f57ac4b73",
+            "size": 26108847
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-16.15.0/postgresql-16.15.0-win32-x64.zip",
@@ -2322,8 +2322,8 @@
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-15.19.0/postgresql-15.19.0-linux-x64.tar.gz",
-            "sha256": "9746058bb95696efc27906e4fa7daf939c706b1e078de35759b6895d780714ed",
-            "size": 10906441
+            "sha256": "53dc45cefe4b2b23b822a80a8c628d2902eb0546aca67ade6f1d9825f0684e19",
+            "size": 25836374
           },
           "win32-x64": {
             "url": "https://registry.layerbase.host/postgresql-15.19.0/postgresql-15.19.0-win32-x64.zip",

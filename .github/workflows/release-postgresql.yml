@@ -524,7 +524,12 @@ jobs:
             if start_on "$image"; then stock=starts; else stock="does not start"; fi
             echo "::endgroup::"
             echo "::group::$image with system packages"
-            printf 'FROM %s\nRUN %s\n' "$image" "${target#*|}" | docker build -q --platform "$DOCKER_PLATFORM" -t distro-smoke -
+            # Package mirrors fail now and then.
+            for attempt in 1 2 3; do
+              printf 'FROM %s\nRUN %s\n' "$image" "${target#*|}" | docker build -q --platform "$DOCKER_PLATFORM" -t distro-smoke - && break
+              if [ "$attempt" = 3 ]; then echo "::error::Could not prepare $image"; exit 1; fi
+              sleep $((attempt * 15))
+            done
             if start_on distro-smoke 1; then ready=passes; else ready=FAILS; FAILED="$FAILED $image"; fi
             echo "::endgroup::"
             SUMMARY+="RESULT $image: as shipped $stock; with system packages $ready"$'\n'
