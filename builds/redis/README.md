@@ -7,7 +7,7 @@ Redis binaries for all 5 platforms.
 | Platform | Source | Notes |
 |----------|--------|-------|
 | `linux-x64` | Source build | Docker on ubuntu-latest |
-| `linux-arm64` | Source build | Docker with QEMU emulation |
+| `linux-arm64` | Source build | Docker on an ARM runner |
 | `darwin-x64` | Source build | Native on macos-15-intel |
 | `darwin-arm64` | Source build | Native on macos-14 |
 | `win32-x64` | [redis-windows](https://github.com/redis-windows/redis-windows) | Unofficial but well-maintained |
@@ -26,7 +26,7 @@ pnpm download:redis -- --version 8.4.0 --platform win32-x64
 # Build for linux-x64
 ./builds/redis/build-local.sh --version 8.4.0
 
-# Build for linux-arm64 (requires QEMU)
+# Build for linux-arm64 (slow without an ARM host)
 ./builds/redis/build-local.sh --version 8.4.0 --platform linux-arm64
 ```
 

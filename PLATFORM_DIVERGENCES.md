@@ -99,8 +99,8 @@ pgvector and PostGIS are scoped to linux-x64 by `pgvector.sh` and `postgis.sh`.
   `uuid-ossp` because Percona configures it in (`CHANGELOG.md` 0.42.x Notes);
   they are not listed here because nothing offers those versions for new
   databases.
-- **`pg_cron` is linux-x64 only, PostgreSQL 18+.** Scope and reasons (QEMU
-  timing-based smoke gate on arm64, darwin needs its own link and re-sign
+- **`pg_cron` is linux-x64 only, PostgreSQL 18+.** Scope and reasons (the
+  smoke gate reads the linux-x64 archive only, darwin needs its own link and re-sign
   recipe, win32 is the EDB binary) are in `builds/postgresql/README.md`
   ("Scope is linux-x64 only"). Single source of the scope:
   `builds/postgresql/pg-cron.sh` (`MIN_MAJOR`, `PLATFORMS`).

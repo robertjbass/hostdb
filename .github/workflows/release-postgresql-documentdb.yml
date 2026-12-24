@@ -104,15 +104,18 @@ jobs:
             # entry for 17-0.107.0 in databases.yml.
             MATRIX='[
               {"platform": "linux-x64", "runner": "ubuntu-latest", "build_type": "docker"},
-              {"platform": "linux-arm64", "runner": "ubuntu-latest", "build_type": "docker"},
+              {"platform": "linux-arm64", "runner": "ubuntu-24.04-arm", "build_type": "docker"},
               {"platform": "darwin-arm64", "runner": "macos-15", "build_type": "native"},
               {"platform": "win32-x64", "runner": "windows-latest", "build_type": "windows"}
             ]'
           else
             # Single platform
             case "$PLATFORMS" in
-              linux-x64|linux-arm64)
+              linux-x64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-latest\", \"build_type\": \"docker\"}]"
+                ;;
+              linux-arm64)
+                MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"ubuntu-24.04-arm\", \"build_type\": \"docker\"}]"
                 ;;
               darwin-arm64)
                 MATRIX="[{\"platform\": \"$PLATFORMS\", \"runner\": \"macos-15\", \"build_type\": \"native\"}]"
@@ -154,18 +157,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Set up QEMU for cross-platform Docker builds (required for linux-arm64 on x64 runners)
-      - name: Set up QEMU
-        if: matrix.build_type == 'docker'
-        uses: docker/setup-qemu-action@v4
-
       - name: Set up Docker Buildx
         if: matrix.build_type == 'docker'
         uses: docker/setup-buildx-action@v4
 
       # For Linux: Docker extraction
-      # ARM64 builds use QEMU emulation which is 5-10x slower than native
-      # PostGIS alone takes 30-40 min to compile on QEMU
       - name: Build for Linux (Docker extraction)
         if: matrix.build_type == 'docker'
         id: build-linux

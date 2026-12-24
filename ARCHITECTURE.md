@@ -25,7 +25,7 @@ Visual representation of how hostdb works.
 │  │  │ linux-x64   │  │ linux-arm64 │  │ darwin-x64  │  │darwin-arm64 │  │  │
 │  │  │             │  │             │  │             │  │             │  │  │
 │  │  │ Download or │  │ Docker      │  │ Native on   │  │ Native on   │  │  │
-│  │  │ Docker      │  │ (QEMU)      │  │ macos-13    │  │ macos-14    │  │  │
+│  │  │ Docker      │  │ (ARM)       │  │ macos-13    │  │ macos-14    │  │  │
 │  │  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  │  │
 │  │         │                │                │                │         │  │
 │  │         └────────────────┴────────────────┴────────────────┘         │  │
@@ -129,7 +129,7 @@ Visual representation of how hostdb works.
                                    ▼                                         ▼
                            ┌────────────────┐                        ┌────────────────┐
                            │ Docker build   │                        │ Native build   │
-                           │ (QEMU for ARM) │                        │ on GH runner   │
+                           │ on GH runner   │                        │ on GH runner   │
                            └────────────────┘                        └────────────────┘
 ```
 
@@ -236,8 +236,8 @@ workflow_dispatch (manual trigger)
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
 │  │ linux-x64    │  │ linux-arm64  │  │ darwin-x64   │  │ darwin-arm64 │   │
 │  │              │  │              │  │              │  │              │   │
-│  │ ubuntu-latest│  │ ubuntu-latest│  │ macos-13     │  │ macos-14     │   │
-│  │ docker/dload │  │ docker+QEMU  │  │ native build │  │ native build │   │
+│  │ ubuntu-latest│  │ubuntu-24-arm │  │ macos-13     │  │ macos-14     │   │
+│  │ docker/dload │  │ docker/dload │  │ native build │  │ native build │   │
 │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘   │
 │         │                 │                 │                 │           │
 │         └─────────────────┴─────────────────┴─────────────────┘           │
@@ -284,7 +284,7 @@ workflow_dispatch (manual trigger)
 │                 │                │                │                         │
 ├─────────────────┼────────────────┼────────────────┼─────────────────────────┤
 │                 │                │                │                         │
-│ linux-arm64     │ ubuntu-latest  │ Docker + QEMU  │ Few official binaries   │
+│ linux-arm64     │ ubuntu-24-arm  │ Docker         │ Few official binaries   │
 │                 │                │                │ Slow (~45-90 min)       │
 │                 │                │                │                         │
 ├─────────────────┼────────────────┼────────────────┼─────────────────────────┤

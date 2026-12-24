@@ -84,7 +84,7 @@ WORKDIR /build/mariadb-src
 #   the whole bundled DuckDB (storage/duckdb/cmake/duckdb.cmake drives an
 #   ExternalProject over the ~16k-file third_parties/duckdb submodule that the
 #   source tarball ships, plus the icu/parquet/json extensions). That would
-#   dwarf the server build itself and blow the linux-arm64 QEMU time budget.
+#   dwarf the server build itself and blow the build time budget.
 # - PLUGIN_COLUMNSTORE: the columnstore submodule is shipped in the source
 #   tarball, and storage/columnstore/CMakeLists.txt only returns early when this
 #   is NO or the submodule is absent. Its own cmake will download and build

@@ -9,7 +9,7 @@ Download and repackage MariaDB binaries for distribution via GitHub Releases.
 | Platform | Method | Runner | Build Time |
 |----------|--------|--------|------------|
 | linux-x64 | Official binary or Docker build | ubuntu-latest | ~2-5 min (download) |
-| linux-arm64 | Docker build (QEMU) | ubuntu-latest | ~45-90 min |
+| linux-arm64 | Docker build | ubuntu-24.04-arm | ~10-15 min |
 | darwin-x64 | Native source build | macos-13 (Intel) | ~30-60 min |
 | darwin-arm64 | Native source build | macos-14 (Apple Silicon) | ~30-60 min |
 | win32-x64 | Official binary | ubuntu-latest | ~2-5 min |
@@ -56,7 +56,7 @@ version: 11.4.5
 For Linux platforms without official binaries, we build from source using Docker:
 
 - **linux-x64** - Can be built from source as fallback
-- **linux-arm64** - Built from source via QEMU emulation
+- **linux-arm64** - Built from source on an ARM runner
 
 **Build time:** 45-90+ minutes per platform
 
@@ -99,7 +99,7 @@ For platforms without pre-built binaries, use the Docker-based build:
 # Build linux-x64 from source
 ./builds/mariadb/build-local.sh --version 11.8.5 --platform linux-x64
 
-# Build linux-arm64 from source (requires Docker with QEMU or ARM host)
+# Build linux-arm64 from source (requires Docker, slow without an ARM host)
 ./builds/mariadb/build-local.sh --version 11.8.5 --platform linux-arm64
 
 # Build without Docker cache
@@ -171,7 +171,7 @@ Each platform builds in a separate parallel job with the appropriate runner:
 | Platform | Runner | Build Type |
 |----------|--------|------------|
 | linux-x64 | ubuntu-latest | Docker (download or source) |
-| linux-arm64 | ubuntu-latest | Docker (QEMU source build) |
+| linux-arm64 | ubuntu-24.04-arm | Docker (source build) |
 | darwin-x64 | macos-13 | Native source build |
 | darwin-arm64 | macos-14 | Native source build |
 | win32-x64 | ubuntu-latest | Download official binary |
@@ -180,7 +180,7 @@ Each platform builds in a separate parallel job with the appropriate runner:
 | Platform | Method | Time |
 |----------|--------|------|
 | linux-x64 | Download | ~2-5 min |
-| linux-arm64 | Source build (QEMU) | ~45-90 min |
+| linux-arm64 | Source build | ~10-15 min |
 | darwin-x64 | Native build | ~30-60 min |
 | darwin-arm64 | Native build | ~30-60 min |
 | win32-x64 | Download | ~2-5 min |
@@ -207,7 +207,7 @@ Before implementing native macOS builds, there were significant gaps in platform
 
 ### How We Resolved Them
 
-1. **linux-arm64**: Docker source builds with QEMU emulation on ubuntu-latest
+1. **linux-arm64**: Docker source builds on `ubuntu-24.04-arm`
 2. **darwin-x64**: Native source builds on GitHub Actions `macos-13` (Intel) runners
 3. **darwin-arm64**: Native source builds on GitHub Actions `macos-14` (Apple Silicon) runners
 

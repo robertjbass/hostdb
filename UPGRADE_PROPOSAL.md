@@ -8,6 +8,8 @@ This proposal supersedes the March 11 audit in `UPGRADE_VERSIONS.md`. Six engine
 - `UPGRADE_PLAYBOOK.md` — long-term operator reference (reminders + technical deep-dive)
 - `SIMPLIFICATION_IDEAS.md` — recommendations to reduce upgrade overhead in future cycles
 
+**Update 2026-12-24:** CockroachDB and SurrealDB versions are frozen, so skip every step below that upgrades them. See [Frozen engines](UPGRADE_VERSIONS.md#frozen-engines).
+
 ---
 
 ## 1. How a version bump actually flows through the stack
@@ -222,7 +224,7 @@ After deprecations are live, no other action is needed — deprecated binaries r
 **Recommendation: no — but finish the hostdb-as-data-package idea.**
 
 The two repos do completely different things on completely different cadences:
-- **hostdb** is a build pipeline. Its CI is heavy (Docker builds, QEMU emulation for ARM64, native macOS runners, EDB Windows downloads, R2 uploads, Cloudflare cache purges). A single PostgreSQL build run can take 30-60 minutes. The workload fires only when versions update (~monthly).
+- **hostdb** is a build pipeline. Its CI is heavy (Docker builds, native ARM64 runners, native macOS runners, EDB Windows downloads, R2 uploads, Cloudflare cache purges). A single PostgreSQL build run can take 30-60 minutes. The workload fires only when versions update (~monthly).
 - **spindb** is a runtime CLI. Its CI is lightweight (`tsc --noEmit`, unit tests, fast integration). It's released continuously (24+ versions this year alone).
 
 Merging means every spindb commit drags hostdb's 21 release workflows along, or you'd be filtering paths in workflows — at which point you've recreated the two-repo split with worse ergonomics.

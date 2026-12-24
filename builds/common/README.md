@@ -260,13 +260,11 @@ copy_lib_recursive() {
 
 ---
 
-## Linux ARM64 builds (QEMU)
+## Linux ARM64 builds
 
-ARM64 Linux builds use QEMU emulation on x64 runners:
-
-- Build times: 45–90+ minutes (vs 3–5 minutes for native).
-- Builds can appear "frozen" during long compilation steps — that's normal.
-- Use `docker buildx` with `--platform linux/arm64`.
+ARM64 Linux builds run on GitHub's native ARM runner (`ubuntu-24.04-arm`), which
+is free for public repositories. Do not add `docker/setup-qemu-action`: emulated
+builds took several times longer.
 
 ---
 

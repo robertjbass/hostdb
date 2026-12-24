@@ -73,7 +73,7 @@ Read exact URLs from the registry rather than building them, because archive for
 | **MariaDB** | Relational | 13.0, 12.3, 11.8, 11.4, 10.11 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **SQLite** | Embedded SQL | 3.53, 3.51 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **libSQL** | Embedded SQL | 0.24 | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **CockroachDB** | Distributed SQL | 25.4 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **CockroachDB** ¹ | Distributed SQL | 25.4 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **DuckDB** | Analytical | 2.0, 1.5, 1.4 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **ClickHouse** | Analytical | 25.12 | ✅ | ✅ | ✅ | ✅ | ❌ |
 | **MongoDB** | Document | 8.2, 8.0, 7.0 | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -87,9 +87,11 @@ Read exact URLs from the registry rather than building them, because archive for
 | **Meilisearch** | Search | 1.52, 1.43, 1.33 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **QuestDB** | Time-series | 10.0, 9.4, 9.2 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **InfluxDB** | Time-series | 3.10, 3.8 | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **SurrealDB** | Multi-model | 2.3 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **SurrealDB** ¹ | Multi-model | 2.3 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **TypeDB** | Graph | 3.14, 3.12 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **TigerBeetle** | Financial ledger | 0.16 | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+¹ No new versions are planned. Published versions stay available.
 
 FerretDB 2 also needs the `postgresql-documentdb` backend, which hostdb ships for Linux and for macOS 15+ on Apple Silicon. Use `getAvailablePlatforms(engine, version)` to check a specific version.
 
