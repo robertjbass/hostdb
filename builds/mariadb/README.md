@@ -9,7 +9,7 @@ Download and repackage MariaDB binaries for distribution via GitHub Releases.
 | Platform | Method | Runner | Build Time |
 |----------|--------|--------|------------|
 | linux-x64 | Official binary or Docker build | ubuntu-latest | ~2-5 min (download) |
-| linux-arm64 | Docker build | ubuntu-24.04-arm | ~45-90 min |
+| linux-arm64 | Docker build | ubuntu-24.04-arm | ~10-15 min |
 | darwin-x64 | Native source build | macos-13 (Intel) | ~30-60 min |
 | darwin-arm64 | Native source build | macos-14 (Apple Silicon) | ~30-60 min |
 | win32-x64 | Official binary | ubuntu-latest | ~2-5 min |
@@ -180,7 +180,7 @@ Each platform builds in a separate parallel job with the appropriate runner:
 | Platform | Method | Time |
 |----------|--------|------|
 | linux-x64 | Download | ~2-5 min |
-| linux-arm64 | Source build | ~45-90 min |
+| linux-arm64 | Source build | ~10-15 min |
 | darwin-x64 | Native build | ~30-60 min |
 | darwin-arm64 | Native build | ~30-60 min |
 | win32-x64 | Download | ~2-5 min |

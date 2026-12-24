@@ -30,6 +30,10 @@ pg_ctl -D "$DATA_DIR/data" -l "$DATA_DIR/log" -w \
 
 # psql needs readline, which minimal images leave out. Skipped by name only.
 if ! psql --version >/dev/null 2>&1; then
+  if [ "${REQUIRE_QUERIES:-}" = 1 ]; then
+    echo "FAIL: psql cannot start here: $(psql --version 2>&1 | head -1)" >&2
+    exit 1
+  fi
   echo "SKIP: queries, because psql cannot start here: $(psql --version 2>&1 | head -1)"
   echo "ok: server started"
   exit 0

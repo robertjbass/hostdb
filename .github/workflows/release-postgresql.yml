@@ -500,6 +500,7 @@ jobs:
           esac
           start_on() {
             docker run --rm --platform "$DOCKER_PLATFORM" --network none --user 65534:65534 --tmpfs /tmp:rw,exec,size=512m \
+              -e REQUIRE_QUERIES="${2:-}" \
               --mount "type=bind,src=$FIXTURE_ROOT/postgresql,dst=/relocated/postgresql,readonly" \
               --mount "type=bind,src=$PWD/builds/postgresql/smoke-distros.sh,dst=/smoke.sh,readonly" \
               "$1" bash /smoke.sh /relocated/postgresql
@@ -524,7 +525,7 @@ jobs:
             echo "::endgroup::"
             echo "::group::$image with system packages"
             printf 'FROM %s\nRUN %s\n' "$image" "${target#*|}" | docker build -q --platform "$DOCKER_PLATFORM" -t distro-smoke -
-            if start_on distro-smoke; then ready=passes; else ready=FAILS; FAILED="$FAILED $image"; fi
+            if start_on distro-smoke 1; then ready=passes; else ready=FAILS; FAILED="$FAILED $image"; fi
             echo "::endgroup::"
             SUMMARY+="RESULT $image: as shipped $stock; with system packages $ready"$'\n'
           done
