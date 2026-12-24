@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.52.2] - 2026-12-24
+
+### Fixed
+
+- The Linux x64 archives of PostgreSQL 15.19, 16.15, 17.11, 18.7 and 19.0 and the Linux ARM64 archives of 18.7 and 19.0 are rebuilt with libxml2 and libxslt inside, so PostgreSQL starts on distributions without `libxml2.so.2`. The 15.19 and 16.15 archives also gain ICU and `uuid-ossp`. This release carries the new checksums. OpenSSL 3 still comes from the system: `openssl-3` on Arch, `openssl3-libs` on Fedora 45. Archives that are already extracted keep their old files.
+
 ## [0.52.1] - 2026-12-24
 
 ### Changed
