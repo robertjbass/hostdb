@@ -1951,8 +1951,8 @@
           },
           "linux-arm64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-linux-arm64.tar.gz",
-            "sha256": "feb4c1e320a7af0f70ec09a10cf28821b065f98533b243601b4c98ef77c1ea5f",
-            "size": 26388199
+            "sha256": "bb0b6825fceee6ff073e34ea369de60b7cbfef12293364d6e46897452ec05369",
+            "size": 27329600
           },
           "linux-x64": {
             "url": "https://registry.layerbase.host/postgresql-19.0.0/postgresql-19.0.0-linux-x64.tar.gz",
